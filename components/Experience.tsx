@@ -34,11 +34,20 @@ export default function Experience({ locale = "es" }: { locale?: Locale }) {
           />
         </div>
 
+        <div className="xp__legend mono reveal" aria-hidden="true">
+          <span className="xp__branch xp__branch--dev">
+            <span className="xp__swatch xp__swatch--dev" />
+            dev
+          </span>
+          <span className="xp__branch">
+            <span className="xp__swatch" />
+            <T locale={locale} es="ciencia" en="science" fr="science" />
+          </span>
+        </div>
+
         <div className="xp reveal" data-d="1" data-stagger>
-          {/* Client name withheld on purpose: consultancy contracts in banking
-              often bar naming the client publicly. Sector + country is what
-              can be said until that is confirmed. No bullets yet — nothing
-              here that the CV can't back (rule: no unsourced claims). */}
+          {/* Client name, internal codenames and specific ticket/incident details
+              withheld on purpose (banking consultancy NDA). */}
           <article className="xp__item">
             <T
               locale={locale}
@@ -55,18 +64,41 @@ export default function Experience({ locale = "es" }: { locale?: Locale }) {
               locale={locale}
               as="p"
               className="xp__meta"
-              es="Sector bancario · Francia"
-              en="Banking sector · France"
-              fr="Secteur bancaire · France"
+              es="Sector bancario · Francia · equipo España/Francia"
+              en="Banking sector · France · Spain/France team"
+              fr="Secteur bancaire · France · équipe Espagne/France"
             />
             <T
               locale={locale}
               as="p"
               className="xp__desc"
-              es="Desarrollo full stack con Java y Angular para una entidad bancaria francesa."
-              en="Full-stack development with Java and Angular for a French bank."
-              fr="Développement full-stack en Java et Angular pour une banque française."
+              es="Desarrollo evolutivo y mantenimiento en producción sobre una aplicación bancaria de gestión de clientes en Francia (Java / REST, AngularJS / Angular, Maven multimódulo)."
+              en="Feature development and production maintenance on a banking client-management application in France (Java / REST, AngularJS / Angular, multi-module Maven)."
+              fr="Développement évolutif et maintenance en production sur une application bancaire de gestion clients en France (Java / REST, AngularJS / Angular, Maven multimodule)."
             />
+            <ul className="xp__bullets">
+              <T
+                locale={locale}
+                as="li"
+                es="Evoluciones normativas y funcionales full-stack: servicios REST en Java, integración con APIs externas vía pasarela OAuth e interfaz en AngularJS / Angular."
+                en="Full-stack regulatory and functional features: Java REST services, external API integrations through an OAuth gateway, and AngularJS / Angular UI."
+                fr="Évolutions réglementaires et fonctionnelles full-stack : services REST en Java, intégration d'API externes via passerelle OAuth et interface AngularJS / Angular."
+              />
+              <T
+                locale={locale}
+                as="li"
+                es="Análisis y resolución de incidencias en producción: reproducción local, diagnóstico de causa raíz, pruebas de API (Bruno / Postman) y validación funcional con el equipo."
+                en="Production issue analysis and resolution: local reproduction, root-cause debugging, API testing (Bruno / Postman) and functional sign-off with the team."
+                fr="Analyse et résolution d'anomalies en production : reproduction locale, diagnostic de cause racine, tests d'API (Bruno / Postman) et validation fonctionnelle avec l'équipe."
+              />
+              <T
+                locale={locale}
+                as="li"
+                es="Trabajo diario en francés con un equipo distribuido entre España y Francia: revisiones de código en GitLab, documentación técnica y creación de una guía interna de onboarding."
+                en="Day-to-day work in French with a team split between Spain and France: GitLab code reviews, technical documentation and an internal onboarding guide."
+                fr="Travail quotidien en français au sein d'une équipe répartie entre l'Espagne et la France : revues de code sur GitLab, documentation technique et création d'un guide interne d'onboarding."
+              />
+            </ul>
           </article>
 
           <article className="xp__item xp__item--merge">

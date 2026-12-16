@@ -182,9 +182,9 @@ export default function Projects({ locale = "es" }: { locale?: Locale }) {
                 />
                 <T
                   locale={locale}
-                  es="<b>Human-in-the-loop</b> verificable"
-                  en="<b>Verifiable</b> human-in-the-loop"
-                  fr="<b>Human-in-the-loop</b> vérifiable"
+                  es="<b>Aprobación humana</b> obligatoria"
+                  en="<b>Human sign-off</b> required"
+                  fr="<b>Validation humaine</b> requise"
                 />
               </p>
             </div>
@@ -298,16 +298,16 @@ export default function Projects({ locale = "es" }: { locale?: Locale }) {
               locale={locale}
               as="p"
               className="card__desc"
-              es="Infraestructura propia corriendo en producción: 9 contenedores LXC, pipelines ETL en Python (Catapult → PostgreSQL + Power BI), un panel de monitorización propio, un pipeline asistido por LLM que clasifica facturas y extrae sus datos, y gestión real de incidentes con backups cifrados externos."
-              en="My own infrastructure running in production: 9 LXC containers, Python ETL pipelines (Catapult → PostgreSQL + Power BI), a self-built monitoring dashboard, an LLM-assisted pipeline that classifies invoices and extracts their data, and hands-on incident management with encrypted off-site backups."
-              fr="Mon infrastructure en production : 9 conteneurs LXC, pipelines ETL en Python (Catapult → PostgreSQL + Power BI), un tableau de bord de supervision maison, un pipeline assisté par LLM qui classe les factures et en extrait les données, et une gestion d'incidents réels avec sauvegardes chiffrées externes."
+              es="Infraestructura propia corriendo en producción: 15 contenedores LXC, pipelines ETL en Python (Catapult → PostgreSQL + Power BI), un panel de monitorización propio, un pipeline asistido por LLM que clasifica facturas y extrae sus datos, y gestión real de incidentes con backups cifrados externos."
+              en="My own infrastructure running in production: 15 LXC containers, Python ETL pipelines (Catapult → PostgreSQL + Power BI), a self-built monitoring dashboard, an LLM-assisted pipeline that classifies invoices and extracts their data, and hands-on incident management with encrypted off-site backups."
+              fr="Mon infrastructure en production : 15 conteneurs LXC, pipelines ETL en Python (Catapult → PostgreSQL + Power BI), un tableau de bord de supervision maison, un pipeline assisté par LLM qui classe les factures et en extrait les données, et une gestion d'incidents réels avec sauvegardes chiffrées externes."
             />
             <p className="card__metrics">
               <T
                 locale={locale}
-                es="<b>9</b> contenedores LXC"
-                en="<b>9</b> LXC containers"
-                fr="<b>9</b> conteneurs LXC"
+                es="<b>15</b> contenedores LXC"
+                en="<b>15</b> LXC containers"
+                fr="<b>15</b> conteneurs LXC"
               />
               <T
                 locale={locale}

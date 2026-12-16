@@ -12,10 +12,10 @@
   --ink:         #1a1a1a;
   --ink-soft:    #444444;
   --muted:       #555555;
-  --muted-2:     #646c7a; /* AA ≥4.5 on --sand (#f7f4ef: 4.79:1) and --bg (5.25:1) */
+  --muted-2:     #5f6775; /* AA ≥4.5 on --sand (#f2eee6: 4.93:1) and --bg (5.70:1) */
   --bg:          #ffffff;
-  --sand:        #f7f4ef;
-  --surface-hi:  #fcfbf9;
+  --sand:        #f2eee6;
+  --surface-hi:  #faf8f4;
   --pg:          #336791;
   --ok:          #146c3c; /* AA ≥4.5 on sand+tint — don't lighten */
   --ai:          #a04522; /* AA ≥4.5 on sand+tint — don't lighten */
@@ -331,37 +331,71 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ============================================================
-   STATEMENT BAND — the rhythm breaker
+   PROOF BAND — dark rhythm breaker with verifiable figures
    ------------------------------------------------------------
-   Six sections all opened the same way (section-head + grid of hairline
-   boxes), so scroll velocity never changed. This band sits between §03 and
-   §04 with NO section-head, no ghost numeral and no grid — the page's
-   structure stutters on purpose. It also carries the site's thesis, which
-   used to be buried as the last clause of the fourth About paragraph.
-   Value rhythm becomes: white · sand · white · DARK · white · sand · DARK.
+   Sits between §03 Stack and §04 Work on the dark island with NO box frame
+   and NO card grid so the page's structure stutters between two boxed sections.
+   Only quiet hairlines separate the columns over the graph-paper surface.
    ============================================================ */
-.band { padding-block: clamp(46px, 7vw, 84px); }
+.band { padding-block: clamp(48px, 7.5vw, 84px); }
 .band__k {
-  display: block; margin-bottom: clamp(14px, 2vw, 20px);
-  font-family: var(--mono); font-size: 0.74rem;
+  display: block; margin-bottom: clamp(22px, 3vw, 34px);
+  font-family: var(--mono); font-size: 0.74rem; font-weight: 400;
   letter-spacing: 0.06em; color: var(--blue);
 }
-.band__line {
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 4.6vw, 3.05rem);
-  font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;
-  color: var(--muted);        /* ~7:1 on the island — the setup, spoken quietly */
-  max-width: 24ch; text-wrap: balance;
+.proof {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
 }
-.band__line .hi { color: var(--navy); }   /* the half that carries the weight */
-/* Two sentences, and the second one carries the weight — so it must not lend
-   its article to the first line. At 390px ES breaks as "La IA acelera. La" /
-   "evidencia decide."; FR does the same. EN only looks safe because it has no
-   article, so the layout was validated on the one string that happens to work.
-   text-wrap: balance cannot express "never break inside .hi", so don't try to
-   solve it there: below the fold-over width, .hi simply owns its own line. */
-@media (max-width: 620px) {
-  .band__line .hi { display: block; }
+.proof__item {
+  padding-block: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.proof__item + .proof__item { border-top: 1px solid var(--line); }
+.proof__item:first-child { padding-top: 0; }
+.proof__item:last-child { padding-bottom: 0; }
+@media (min-width: 620px) {
+  .proof { grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+  .proof__item { padding: 0; border-top: 0; }
+  .proof__item + .proof__item { border-top: 0; }
+}
+@media (min-width: 960px) {
+  .proof { grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .proof__item { padding-inline: clamp(18px, 2.2vw, 28px); }
+  .proof__item:first-child { padding-left: 0; }
+  .proof__item:last-child { padding-right: 0; }
+  .proof__item + .proof__item { border-left: 1px solid var(--line); }
+}
+.proof__val {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+.proof__val--lang {
+  font-size: clamp(1.55rem, 2.9vw, 2.15rem);
+  padding-top: 0.14em;
+  letter-spacing: -0.02em;
+}
+.proof__label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.proof__sub {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--muted);
 }
 
 /* ============================================================
@@ -448,10 +482,12 @@ a { color: inherit; text-decoration: none; }
 .spec {
   border: 1px solid var(--line-strong);
   border-radius: 4px;
+  background: var(--bg);
 }
 .spec__bar {
   display: flex; align-items: center; gap: 7px;
   padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: var(--surface-hi);
   font-family: var(--mono); font-size: 0.72rem; color: var(--muted-2);
   letter-spacing: 0.02em;
 }
@@ -516,23 +552,41 @@ a { color: inherit; text-decoration: none; }
 }
 .card__metrics b { color: var(--navy); font-weight: 700; }
 
-/* Architecture sketch — same language as the spec card: hairline boxes and
-   dashed wires. Stroke/fill via variables so both themes work. */
+/* Architecture schematics — --bg nodes over a --surface-hi frame, 1px
+   micro-icons, hairline frame header, and dashed wires. Borders-only: no color
+   washes inside the drawing. */
 .card__diagram {
   margin-top: 20px;
-  padding: 12px 12px 8px;
-  border: 1px dashed var(--line);
+  padding: 12px 12px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-hi);
   border-radius: 3px;
 }
 .card__diagram svg { display: block; width: 100%; height: auto; }
+.card__diagram-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
 .card__diagram-k {
   display: block; font-size: 0.68rem; color: var(--muted-2);
-  letter-spacing: 0.05em; margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+.card__diagram-tag {
+  font-size: 0.64rem; color: var(--blue); letter-spacing: 0.05em;
 }
 .diag-box  { fill: none; stroke: var(--line-strong); }
+.diag-box--fill { fill: var(--bg); }
 .diag-box--soft   { stroke: var(--line); }
 .diag-box--accent { stroke: var(--blue); }
-.diag-box--dashed { stroke-dasharray: 3 3; }
+.diag-box--dashed { stroke-dasharray: 3 3; fill: transparent; }
+.diag-frame-bar { fill: var(--bg); stroke: none; }
+.diag-frame-rule { stroke: var(--line); }
+.diag-icon {
+  fill: none; stroke: var(--muted-2); stroke-width: 1.1;
+  stroke-linecap: round; stroke-linejoin: round;
+  pointer-events: none;
+}
+.diag-icon--accent { stroke: var(--blue); }
 .diag-wire { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 3; }
 /* On card hover the dashed wires "carry data": the dash offset scrolls, so the
    sketch reads as a running system. Hover-only keeps the page calm at rest. */
@@ -541,44 +595,30 @@ a { color: inherit; text-decoration: none; }
   .card:hover .diag-wire { animation: diag-flow 1.2s linear infinite; }
 }
 .diag-head { fill: none; stroke: var(--line-strong); }
-/* Micro-feedback (motion layer 3): the node under the cursor lights blue, so
-   the sketch reads as inspectable, not just printed. The rects are fill:none,
-   so without pointer-events:all only the 1px stroke itself would be hoverable.
-   Gated to hover-capable pointers: on touch, a tap would leave a node stuck
-   blue with no way to un-hover it. A colour transition is not motion, so this
-   needs no prefers-reduced-motion guard. */
+/* Micro-feedback (motion layer 3): hovering any `.diag-node` lights its box,
+   icon and label in blue. Gated to hover-capable pointers so touch taps never
+   leave a node stuck highlighted. */
 @media (hover: hover) {
-  .card__diagram { cursor: crosshair; }
-  .card__diagram .diag-box { pointer-events: all; transition: stroke 0.18s ease; }
-  .card__diagram .diag-label { transition: fill 0.18s ease; }
-  .card__diagram .diag-box:hover { stroke: var(--blue); }
-  /* A frame is a container, not a node: it shouldn't light up as one. */
+  .card__diagram .diag-node { cursor: crosshair; }
+  .card__diagram .diag-box { pointer-events: all; transition: stroke 0.18s ease, fill 0.18s ease; }
+  .card__diagram .diag-label { transition: fill 0.18s ease; pointer-events: none; }
+  .card__diagram .diag-icon { transition: stroke 0.18s ease; }
+  .card__diagram .diag-node:hover .diag-box { stroke: var(--blue); }
+  .card__diagram .diag-node:hover .diag-label { fill: var(--blue); }
+  .card__diagram .diag-node:hover .diag-icon { stroke: var(--blue); }
   .card__diagram .diag-box--frame { pointer-events: none; }
-  /* Every boxed label sits right after its rect in the SVG source, which is
-     what lets the sibling combinator carry the highlight onto the text. */
-  .card__diagram .diag-box:hover + .diag-label { fill: var(--blue); }
 }
-/* Sizes are in viewBox units, so the rendered size is declared × (painted
-   width / viewBox width). At 9.5/8 that scale factor put real text at
-   9.37/7.89px in the hero, 10.89/9.17px in desktop cards and 7.23/6.09px in
-   the homelab card at 390px — `backups · off-site` at 6.09px is below reading
-   size on a 1× screen. 9.8/8.4 lifts every case; the phone case is fixed by
-   giving the sketch its natural width instead (see the 620px rule below).
-
-   These two values are ceilings, not preferences. JetBrains Mono advances
-   0.65em per character (measured off getBBox, not assumed), and the labels are
-   centre-anchored, so the size decides the half-width that has to fit.
-   `Docker · apps` (13 × 0.65 × 9.8 = 82.8) set the 9.8 ceiling when it had
-   84 units between the old axonometric rack's leaders and the viewBox edge;
-   the flat redraw gives it a 100-wide box, so the binding constraint is now
-   `tests · revisión · monitorización` in the hero sketch at 8.4/8.8. Raise
-   either number and text goes outside the viewBox, where the SVG clips it. */
 .diag-label {
-  font-family: var(--mono); font-size: 9.8px;
+  font-family: var(--mono); font-size: 9.2px;
   fill: var(--navy); text-anchor: middle;
 }
+.diag-sub {
+  font-family: var(--mono); font-size: 7.3px;
+  fill: var(--muted-2); text-anchor: middle;
+  pointer-events: none;
+}
 .diag-note {
-  font-family: var(--mono); font-size: 8.4px; letter-spacing: 0.05em;
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.04em;
   fill: var(--muted-2); text-anchor: middle;
 }
 .diag-note--start { text-anchor: start; }
@@ -1123,6 +1163,19 @@ a { color: inherit; text-decoration: none; }
    (0.2 × 0.76rem = 0.152rem) + half the 9px node. Elbows are 1.5px tall, so
    they start 0.75px above that centre. Corners stay square: on a grid of
    square nodes, a lane turns the way a wire does in the diagrams. */
+.xp__legend {
+  display: inline-flex; align-items: center; gap: 18px;
+  margin-bottom: 20px;
+  font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted-2);
+}
+.xp__branch { display: inline-flex; align-items: center; gap: 7px; }
+.xp__branch--dev { color: var(--blue); }
+.xp__swatch {
+  display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+  border: 1.5px solid var(--line-strong); background: var(--bg);
+}
+.xp__swatch--dev { background: var(--blue); border-color: var(--blue); }
+
 .xp {
   display: flex; flex-direction: column;
   --xp-pad: clamp(22px, 3vw, 30px);
@@ -1135,7 +1188,8 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 1px solid var(--line);
 }
 /* Lanes — contiguous segments render one continuous line. ::before is the
-   dev lane, ::after the science lane (only on items it passes through). */
+   dev lane (tinted softly with --blue so the two-branch git graph reads at a
+   glance), ::after is the science lane (only on items it passes through). */
 .xp__item::before,
 .xp__item--sci::after,
 .xp__item--merge::after,
@@ -1147,7 +1201,10 @@ a { color: inherit; text-decoration: none; }
   background: var(--line);
   transform-origin: top;
 }
-.xp__item::before { left: 4px; }
+.xp__item::before {
+  left: 4px;
+  background: color-mix(in srgb, var(--blue) 45%, var(--line));
+}
 .xp__item--sci::after,
 .xp__item--merge::after,
 .xp__item--pivot::after { left: 22px; }
@@ -1370,14 +1427,16 @@ main#top:focus-visible { outline: none; }
   to   { transform: rotate(0deg) scale(1); opacity: 1; }
 }
 
+/* Primary CTA — solid fill so Hero and Contact have one clear focal action
+   against the hollow secondary buttons (.btn) and mono links (.linkmono). */
 .cvbtn {
   font-family: var(--mono); font-size: 0.8rem;
   display: inline-flex; align-items: center; gap: 9px;
-  padding: 8px 15px; border: 1px solid var(--navy); border-radius: 3px;
-  color: var(--navy); cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  padding: 9px 17px; border: 1px solid var(--navy); border-radius: 3px;
+  background: var(--navy); color: var(--on-navy); cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
-.cvbtn:hover { background: var(--navy); color: var(--on-navy); }
+.cvbtn:hover { background: var(--blue); border-color: var(--blue); color: var(--on-navy); }
 .cvbtn .dl { transition: transform 0.18s ease; }
 .cvbtn:hover .dl { transform: translateY(2px); }
 

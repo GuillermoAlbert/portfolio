@@ -16,9 +16,9 @@ export const LANGUAGE_ALTERNATES = {
 const TITLE = "Guillermo Albert García — Backend-first Full Stack Developer";
 
 const DESCRIPTION: Record<Locale, string> = {
-  es: "Guillermo Albert García — Desarrollador Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Antes secuenciaba datos en un laboratorio; ahora convierto problemas reales en software que funciona.",
-  en: "Guillermo Albert García — Backend-first Full Stack Developer (Java, Spring Boot, Angular, PostgreSQL). I used to sequence data in a lab; now I turn real problems into software that works.",
-  fr: "Guillermo Albert García — Développeur Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Avant, je séquençais des données en laboratoire ; maintenant, je transforme de vrais problèmes en logiciels qui fonctionnent.",
+  es: "Guillermo Albert García — Desarrollador Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Antes secuenciaba datos en un laboratorio; hoy diseño backends, modelos de datos y sistemas en producción.",
+  en: "Guillermo Albert García — Backend-first Full Stack Developer (Java, Spring Boot, Angular, PostgreSQL). I used to sequence data in a lab; today I design backends, data models and production systems.",
+  fr: "Guillermo Albert García — Développeur Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Avant, je séquençais des données en laboratoire ; aujourd'hui je conçois des backends, modèles de données et systèmes en production.",
 };
 
 const OG_LOCALE: Record<Locale, string> = { es: "es_ES", en: "en_GB", fr: "fr_FR" };

@@ -130,9 +130,9 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
           <p className="hero__anchor reveal" data-d="2">
             <T
               locale={locale}
-              es={'Antes secuenciaba datos en un laboratorio. Ahora convierto problemas reales en <span class="hi">software que funciona</span>.'}
-              en={'I used to sequence data in a lab. Now I turn real problems into <span class="hi">software that works</span>.'}
-              fr={'Avant, je séquençais des données dans un laboratoire. Maintenant, je transforme de vrais problèmes en <span class="hi">logiciels qui fonctionnent</span>.'}
+              es={'Antes secuenciaba datos en un laboratorio. Hoy diseño <span class="hi">backends, modelos de datos y sistemas en producción</span>.'}
+              en={'I used to sequence data in a lab. Today I design <span class="hi">backends, data models and production systems</span>.'}
+              fr={'Avant, je séquençais des données en laboratoire. Aujourd\'hui je conçois des <span class="hi">backends, modèles de données et systèmes en production</span>.'}
             />
           </p>
 
@@ -206,7 +206,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
             </div>
             <div className="spec__row">
               <span className="spec__k">INFRA</span>
-              <span className="spec__v">Proxmox · Docker · 9× LXC</span>
+              <span className="spec__v">Proxmox · Docker · 15× LXC</span>
             </div>
             <div className="spec__row">
               <span className="spec__k">LANGS</span>

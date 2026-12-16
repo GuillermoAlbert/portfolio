@@ -29,31 +29,31 @@ export default function About({ locale = "es" }: { locale?: Locale }) {
               locale={locale}
               as="p"
               className="about__quote"
-              es={'Abordo el backend como antes abordaba el laboratorio: <span class="accent">hipótesis, medir, iterar.</span>'}
-              en={'I treat backend the way I once treated the lab: <span class="accent">hypothesis, measure, iterate.</span>'}
-              fr={'J\'aborde le backend comme j\'abordais le laboratoire : <span class="accent">hypothèse, mesure, itération.</span>'}
+              es={'Del laboratorio me traje una costumbre que en backend vale igual: <span class="accent">medir y comprobar antes de dar nada por bueno.</span>'}
+              en={'Research left me with a habit that holds up just as well in backend work: <span class="accent">measure and verify before calling anything done.</span>'}
+              fr={'Du laboratoire j\'ai gardé un réflexe qui vaut tout autant en backend : <span class="accent">mesurer et vérifier avant de rien valider.</span>'}
             />
             <div className="about__body">
               <T
                 locale={locale}
                 as="p"
-                es="De la investigación me quedó un reflejo: no me fío de un resultado que no sé reproducir. En el laboratorio eso era repetir la medición; aquí es un log que confirma lo que creo que ha pasado, o un test que falla cuando tiene que fallar."
-                en="Research left me with a reflex I never dropped: I don't trust a result I can't reproduce. In the lab that meant running the measurement again; here it's a log confirming what I think happened, or a test that fails when it should."
-                fr="De la recherche j'ai gardé un réflexe : je ne me fie pas à un résultat que je ne sais pas reproduire. Au laboratoire, cela voulait dire refaire la mesure ; ici, c'est un log qui confirme ce que je crois avoir vu, ou un test qui échoue quand il doit échouer."
+                es="En ciencia, un resultado que no sabes reproducir no sirve. En software pasa lo mismo: cuando algo falla o funciona, quiero ver el log que lo explica o el test que lo demuestra."
+                en="In science, a result you can't reproduce isn't worth much. Software is no different: whether something breaks or works, I want the log that explains it or the test that proves it."
+                fr="En sciences, un résultat non reproductible ne vaut rien. En logiciel, c'est pareil : qu'une chose casse ou fonctionne, je veux le log qui l'explique ou le test qui le prouve."
               />
               <T
                 locale={locale}
                 as="p"
-                es="Soy <strong>backend-first</strong>. En frontend me defiendo, pero donde aporto de verdad es una capa por debajo: en cómo se modelan los datos y en qué pasa cuando llega más carga de la prevista."
-                en="I'm <strong>backend-first</strong>. I can hold my own on the frontend, but I earn my keep a layer below it: in how the data is modelled and in what happens when more load turns up than anyone planned for."
-                fr="Je suis <strong>backend-first</strong>. En frontend je me débrouille, mais je suis vraiment utile une couche plus bas : dans la façon dont les données sont modélisées et dans ce qui se passe quand la charge dépasse ce qui était prévu."
+                es="Soy <strong>backend-first</strong>. En frontend me defiendo con Angular, pero donde más aporto es detrás: en cómo se modelan los datos, en la lógica de negocio y en cómo aguanta el sistema cuando crece la carga."
+                en="I'm <strong>backend-first</strong>. I can hold my own on the frontend with Angular, but I add the most value behind it: data modelling, business logic, and keeping systems solid under real load."
+                fr="Je suis <strong>backend-first</strong>. Je me débrouille en frontend avec Angular, mais c'est derrière que j'apporte le plus : modélisation des données, logique métier et tenue en charge."
               />
               <T
                 locale={locale}
                 as="p"
-                es="Con IA agéntica (Claude Code, MCP) no improviso. La especificación la escribo yo, casos límite incluidos, y el agente ejecuta contra ella. Después el código pasa por las puertas de siempre: tests, revisión, monitorización. Lo que no las pasa, se reescribe."
-                en="With agentic AI (Claude Code, MCP) I don't improvise. I write the spec myself, edge cases included, and the agent builds against it. The code then goes through the same gates as anything else: tests, review, monitoring. Whatever doesn't clear them gets rewritten."
-                fr="Avec l'IA agentique (Claude Code, MCP) je n'improvise pas. C'est moi qui écris la spec, cas limites compris, et l'agent construit à partir d'elle. Ensuite le code passe par les garde-fous habituels : tests, revue, supervision. Ce qui ne passe pas, je le réécris."
+                es="Uso herramientas de IA agéntica (Claude Code, MCP) en el día a día, partiendo siempre de una especificación mía con los casos límite bien definidos. Todo lo que sale pasa los mismos controles que el código escrito a mano: tests, revisión y monitorización."
+                en="I use agentic AI tools (Claude Code, MCP) in my daily workflow, always starting from my own spec with edge cases spelled out. Everything it produces goes through the same checks as hand-written code: tests, code review and monitoring."
+                fr="J'utilise des outils d'IA agentique (Claude Code, MCP) au quotidien, en partant toujours de ma propre spec avec les cas limites posés. Ce qui en sort passe les mêmes contrôles que le code écrit à la main : tests, revue et supervision."
               />
             </div>
           </div>

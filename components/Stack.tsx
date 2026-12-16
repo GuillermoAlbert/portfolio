@@ -45,7 +45,16 @@ const GROUPS: Group[] = [
   },
   {
     es: "IA / AGENTES", en: "AI / AGENTS", fr: "IA / AGENTS",
-    items: [{ label: "Claude Code (skills · hooks)", cls: "tag--ai" }, { label: "Claude API", cls: "tag--ai" }, { label: "MCP", cls: "tag--ai" }, { label: "AI Agents", cls: "tag--ai" }, { label: "Codex", cls: "tag--ai" }, { label: "Opencode", cls: "tag--ai" }],
+    items: [
+      { label: "Claude Code (skills · hooks)", cls: "tag--ai" },
+      { label: "Claude API", cls: "tag--ai" },
+      { label: "MCP", cls: "tag--ai" },
+      { label: "AI Agents", cls: "tag--ai" },
+      { label: "Codex", cls: "tag--ai" },
+      { label: "Opencode", cls: "tag--ai" },
+      { label: "T3 Code", cls: "tag--ai" },
+      { label: "Antigravity", cls: "tag--ai" },
+    ],
     feature: true,
   },
 ];

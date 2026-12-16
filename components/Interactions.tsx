@@ -94,7 +94,7 @@ export default function Interactions() {
       console.log(
         "%c~ $ whoami\n%cGuillermo Albert · full stack developer\n\n" +
           `%c~ $ cat contact\n%cgithub.com/GuillermoAlbert\n${email}\n\n` +
-          "%c~ $ %c# mirar debajo del capó es justo el método: verificar antes de fiarse.",
+          "%c~ $ %c# ¿curioseando el código? github.com/GuillermoAlbert/portfolio",
         mono + "color:#4d8ed6;font-weight:700;",
         mono,
         mono + "color:#4d8ed6;font-weight:700;",

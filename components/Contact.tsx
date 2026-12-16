@@ -32,9 +32,9 @@ export default function Contact({ locale = "es" }: { locale?: Locale }) {
           locale={locale}
           as="p"
           className="contact__lead reveal"
-          es="Si tienes un backend que diseñar o un sistema que hay que mantener en pie, escríbeme."
-          en="If you've got a backend to design, or a system that has to stay up, get in touch."
-          fr="Si vous avez un backend à concevoir ou un système qui doit rester en ligne, écrivez-moi."
+          es="¿Quieres comentar un proyecto, hablar de arquitectura o simplemente conectar? Escríbeme."
+          en="Want to talk architecture, a project, or just connect? Drop me a line."
+          fr="Envie d'échanger sur un projet, une architecture ou simplement de prendre contact ? Écrivez-moi."
         />
 
         <T
