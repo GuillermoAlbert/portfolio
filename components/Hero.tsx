@@ -44,6 +44,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
     const cursor = document.createElement("span");
     cursor.className = "tw-cursor";
     cursor.textContent = "_";
+    cursor.setAttribute("aria-hidden", "true");
     const setTyping = (typing: boolean) =>
       cursor.classList.toggle("tw-cursor--typing", typing);
     chars[0].span.before(cursor);
@@ -101,12 +102,11 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
       <div className="container hero__grid">
         <div className="hero__main">
           <p className="hero__eyebrow reveal">
-            <span className="status-dot" aria-hidden="true"></span>
             <T
               locale={locale}
-              es="Abierto a oportunidades · Daroca, Zaragoza (ES)"
-              en="Available for opportunities · Daroca, Zaragoza (ES)"
-              fr="Ouvert aux opportunités · Daroca, Zaragoza (ES)"
+              es="Daroca, Zaragoza (ES)"
+              en="Daroca, Zaragoza (ES)"
+              fr="Daroca, Saragosse (ES)"
             />
           </p>
 
@@ -137,7 +137,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
           </p>
 
           <div className="hero__links reveal" data-d="3">
-            <a className="cvbtn" data-cv="" href={`/cv/${cvFile(locale)}`} download={cvFile(locale)}>
+            <a className="cvbtn" href={`/cv/${cvFile(locale)}`} download={cvFile(locale)}>
               <T
                 locale={locale}
                 es="Descargar CV"
@@ -163,7 +163,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
               >
                 LinkedIn <span className="arr" aria-hidden="true">↗</span>
               </a>
-              <a className="linkmono" data-mail="" href={`mailto:${contactEmail(locale)}`}>
+              <a className="linkmono" href={`mailto:${contactEmail(locale)}`}>
                 Email <span className="arr" aria-hidden="true">↗</span>
               </a>
             </div>
@@ -174,9 +174,6 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
           <aside
             className="spec"
             aria-label={locale === "en" ? "Summary" : locale === "fr" ? "Résumé" : "Resumen"}
-            data-aria-es="Resumen"
-            data-aria-en="Summary"
-            data-aria-fr="Résumé"
           >
             <div className="spec__bar">
             <span className="b" aria-hidden="true"></span>
@@ -190,7 +187,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
                 className="spec__v"
                 es="Daroca, Zaragoza · Híbrido / Remoto"
                 en="Daroca, Zaragoza · Hybrid / Remote"
-                fr="Daroca, Zaragoza · Hybride / Télétravail"
+                fr="Daroca, Saragosse · Hybride / Télétravail"
               />
             </div>
             <div className="spec__row">

@@ -6,12 +6,13 @@
    ============================================================ */
 
 :root {
+  color-scheme: light;
   --navy:        #11203a;
   --blue:        #2563a8;
   --ink:         #1a1a1a;
   --ink-soft:    #444444;
   --muted:       #555555;
-  --muted-2:     #6a7280;
+  --muted-2:     #646c7a; /* AA ≥4.5 on --sand (#f7f4ef: 4.79:1) and --bg (5.25:1) */
   --bg:          #ffffff;
   --sand:        #f7f4ef;
   --surface-hi:  #fcfbf9;
@@ -58,7 +59,7 @@
   --ink:         #e7ecf4;
   --ink-soft:    #c3ccdb;
   --muted:       #98a4b9;
-  --muted-2:     #818ea4;
+  --muted-2:     #8794aa;
   --pg:          #6fa9d2;
   --ok:          #46c683;
   --ai:          #de9573;
@@ -91,7 +92,7 @@
    surface in both themes instead of turning into an elevated panel that
    contradicts its own name. Three consequences, all deliberate:
    · No --muted-2 override any more. It only ever existed to pay for the step
-     up; the token default #818ea4 measures 5.86:1 on #070d1a, comfortably AA.
+     up; the token default #8794aa measures 6.38:1 on #070d1a, comfortably AA.
    · --on-navy MUST equal --bg here — it's the text colour on inverted --navy
      fills (.cvbtn:hover, .btn:hover, ::selection), i.e. the surface showing
      through the ink.
@@ -130,7 +131,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Numbers in mono labels align like an instrument panel. */
 .sec-index, .spec__row, .card__idx, .card__year, .card__metrics,
-.xp__period, .pub__year, .nav a .idx {
+.xp__period, .pub__year, .nav__sections a .idx {
   font-variant-numeric: tabular-nums;
 }
 
@@ -188,8 +189,7 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex; align-items: center; gap: 9px;
 }
 /* Round in a square language, deliberately: this is an indicator light, not a
-   box. Only two circles exist on the site — this and .status-dot — and both
-   are LEDs; a square one would read as a tag with no text in it. */
+   box; a square one would read as a tag with no text in it. */
 .brand__dot {
   width: 7px; height: 7px; background: var(--blue);
   border-radius: 50%; display: inline-block;
@@ -201,7 +201,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; align-items: center; gap: clamp(12px, 1.4vw, 18px);
   position: relative;
 }
-.nav a {
+.nav__sections a {
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--muted);
@@ -211,10 +211,10 @@ a { color: inherit; text-decoration: none; }
   white-space: nowrap;
   transition: color 0.18s ease;
 }
-.nav a .idx { color: var(--blue); margin-right: 4px; }
-.nav a:hover { color: var(--navy); }
-.nav a.is-active { color: var(--navy); }
-.nav a.is-active::after {
+.nav__sections a .idx { color: var(--blue); margin-right: 4px; }
+.nav__sections a:hover { color: var(--navy); }
+.nav__sections a.is-active { color: var(--navy); }
+.nav__sections a.is-active::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
   height: 1.5px; background: var(--navy);
 }
@@ -261,12 +261,14 @@ a { color: inherit; text-decoration: none; }
   border-radius: 3px; overflow: hidden; font-family: var(--mono);
   font-size: 0.72rem;
 }
-.langtoggle button {
+.langtoggle a {
+  display: inline-flex; align-items: center; justify-content: center;
   background: transparent; border: 0; cursor: pointer;
   padding: 5px 9px; color: var(--muted); font: inherit;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.langtoggle button.is-on { background: var(--navy); color: var(--on-navy); }
+.langtoggle a:hover { color: var(--navy); }
+.langtoggle a.is-on { background: var(--navy); color: var(--on-navy); }
 
 /* ============================================================
    SECTION SCAFFOLD
@@ -380,23 +382,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted); letter-spacing: 0.02em;
   display: inline-flex; align-items: center; gap: 9px;
   margin-bottom: clamp(20px, 3.5vw, 30px);
-}
-/* Static, and it has to stay static. The pulse that used to live here was a
-   second thing moving at rest, ~330px above the hero's MethodDiagram and in
-   the same viewport — motion layer 4 is singular by construction (STYLING.md),
-   so the diagram loses its meaning the moment anything else idles beside it.
-   It was also a box-shadow in a borders-only language, and quietly broken: the
-   dark override further down swaps only the fill, so the expanding ring kept
-   firing in light-theme green over a dark page. A dot that just sits there
-   still reads as a status LED — the copy next to it does the talking.
-   Round by exception, like .brand__dot (see there).
-   The green is a literal and not --ok on purpose: --ok is darkened to clear AA
-   as tag TEXT over a 7% wash, and at 8px that reads as a black dot. This is a
-   fill, not type, so it can stay bright enough to look alive. */
-.status-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #1f9d57;
-  display: inline-block;
 }
 
 .hero__name {
@@ -654,6 +639,8 @@ a { color: inherit; text-decoration: none; }
   margin-top: 14px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
 }
+/* .btn sets display: inline-flex, which overrides the UA [hidden] rule. */
+.card__play[hidden] { display: none; }
 .card__media-k { font-size: 0.68rem; color: var(--muted-2); letter-spacing: 0.05em; }
 /* Same move as the diagram above: on a phone the frame spans the card's 24px
    padding, so the video's on-screen text is ~16% larger. A replaced element
@@ -1343,6 +1330,9 @@ a { color: inherit; text-decoration: none; }
 .tw-cursor--typing { animation: none; }
 
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+/* The skip link moves keyboard focus to <main id="top" tabindex="-1"> — don't
+   draw a full-page blue box around the entire document when it lands there. */
+main#top:focus-visible { outline: none; }
 
 /* ============================================================
    ICON BUTTONS (theme toggle)
@@ -1395,12 +1385,13 @@ a { color: inherit; text-decoration: none; }
    DARK MODE
    ============================================================ */
 [data-theme="dark"] {
+  color-scheme: dark;
   --navy:        #eef2f8;
   --blue:        #6ea6e6;
   --ink:         #e7ecf4;
   --ink-soft:    #c3ccdb;
   --muted:       #98a4b9;
-  --muted-2:     #818ea4;
+  --muted-2:     #8794aa; /* AA ≥4.5 on --surface-hi (#15294a: 4.71:1) and --sand (5.00:1) */
   --pg:          #6fa9d2;
   --ok:          #46c683;
   --ai:          #de9573;
@@ -1418,9 +1409,6 @@ a { color: inherit; text-decoration: none; }
   --grid:        rgba(255, 255, 255, 0.05);
   --topbar-bg:   rgba(13, 26, 49, 0.85);
 }
-/* Lifted for a dark page. With the pulse ring gone this override is the whole
-   story again — it used to leave the ring behind in light-theme green. */
-[data-theme="dark"] .status-dot { background: #34c27a; }
 
 /* A theme change is one event, so every themed surface has to cross-fade on
    the same 0.32s clock as body. .island was missing from this list: body and

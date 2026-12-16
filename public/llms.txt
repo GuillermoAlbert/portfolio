@@ -1,15 +1,21 @@
 # Guillermo Albert García — Backend-first Full Stack Developer
 
-> Java · Spring · Angular · PostgreSQL · Docker. Ex-biólogo (Grado en Biología, UA),
+> Java · Spring Boot · Angular · PostgreSQL · Docker · Proxmox · FastAPI.
+> Ex-biólogo (Grado en Biología, UA; Máster en Biodiversidad, UV; Máster en Profesorado),
 > 3 publicaciones (1 en revista revisada por pares) incl. un paper de detección por IA con cámaras-trampa.
-> Trabaja con herramientas de IA agéntica (Claude Code, MCP) como una herramienta más.
-> Con base en Daroca, Zaragoza (España). Actualmente Full Stack Developer en CGI
-> (Java y Angular, sector bancario). Antes, Inetum (sector público, FranceAgriMer).
+> Trabaja con herramientas de IA agéntica (Claude Code, MCP) sobre especificaciones y verificación rigurosa.
+> Con base en Daroca, Zaragoza (España) — híbrido o remoto. Actualmente Full Stack Developer en CGI
+> (Java y Angular, sector bancario en Francia). Antes, Inetum (sector público, FranceAgriMer).
 
 ## Páginas clave
 - [Inicio — español](https://guillermoalbert.dev/): sobre mí, experiencia, stack, trabajo, publicaciones y contacto
 - [Home — English](https://guillermoalbert.dev/en): full portfolio in English
 - [Accueil — français](https://guillermoalbert.dev/fr): portfolio complet en français
+
+## Proyectos seleccionados
+- **Asistente operativo con IA (2026 — Presente)**: aplicación en producción para una PYME real construida sobre Claude API, Python/FastAPI, PostgreSQL/pgvector y React. Lee correo y notas de voz, prepara respuestas con RAG autohospedado (los correos nunca salen de su red) y confirmación human-in-the-loop. 8.000+ tests automáticos, 13.000+ correos en memoria. Vídeo demostrativo en https://guillermoalbert.dev/#work
+- [MAMS — My Athlete Monitoring System](https://github.com/GuillermoAlbert/mams-architecture): plataforma backend-first de monitorización de atletas (Spring Boot, Java 21, Spring Security, JWT, PostgreSQL, Liquibase, React) con 21 endpoints REST, permisos multinivel e integridad garantizada en base de datos.
+- [Proxmox Home Server + Tailscale](https://github.com/GuillermoAlbert/homelab): infraestructura autoalojada en producción con 9 contenedores LXC, pipelines ETL en Python (Catapult → PostgreSQL + Power BI), pipeline LLM de clasificación de facturas, panel de monitorización, 115 tests pytest y backups cifrados externos.
 
 ## Publicaciones
 - [Semi-automated detection of tagged animals from camera trap images using artificial intelligence — Ibis 164(4), 2022](https://onlinelibrary.wiley.com/doi/10.1111/ibi.13099): revista revisada por pares; detección por IA sobre imágenes de cámara-trampa (doi:10.1111/ibi.13099)
@@ -25,4 +31,5 @@
 - [LinkedIn](https://www.linkedin.com/in/guillermo-albert-garcia): perfil profesional
 - [GitHub](https://github.com/GuillermoAlbert): código y proyectos
 - [Google Scholar](https://scholar.google.com/citations?user=Xo9Er0sAAAAJ): publicaciones científicas
-- [Email](mailto:hola@guillermoalbert.dev): hola@guillermoalbert.dev
+- [Email (ES)](mailto:hola@guillermoalbert.dev): hola@guillermoalbert.dev
+- [Email (EN / FR)](mailto:contact@guillermoalbert.dev): contact@guillermoalbert.dev

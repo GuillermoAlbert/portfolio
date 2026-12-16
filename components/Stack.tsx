@@ -3,8 +3,15 @@ import { T, type Locale } from "@/lib/i18n";
 // Stack / Skills. Grouped so recruiters (and ATS keyword search) can scan it fast.
 // Every item here already appears elsewhere on the site — extend the arrays as needed.
 
-type Tag = { label: string; cls?: string };
+type TagLabel = string | Record<Locale, string>;
+type Tag = { label: TagLabel; cls?: string };
 type Group = { es: string; en: string; fr: string; items: Tag[]; feature?: boolean };
+
+const tagText = (label: TagLabel, locale: Locale) =>
+  typeof label === "string" ? label : label[locale];
+
+const tagKey = (label: TagLabel) =>
+  typeof label === "string" ? label : label.es;
 
 const GROUPS: Group[] = [
   {
@@ -29,7 +36,12 @@ const GROUPS: Group[] = [
   },
   {
     es: "PRÁCTICAS", en: "PRACTICES", fr: "PRATIQUES",
-    items: [{ label: "Testing (pytest · JUnit)" }, { label: "Diseño de APIs" }, { label: "Modelado de datos" }, { label: "Git" }],
+    items: [
+      { label: "Testing (pytest · JUnit)" },
+      { label: { es: "Diseño de APIs", en: "API Design", fr: "Conception d'API" } },
+      { label: { es: "Modelado de datos", en: "Data modelling", fr: "Modélisation de données" } },
+      { label: "Git" },
+    ],
   },
   {
     es: "IA / AGENTES", en: "AI / AGENTS", fr: "IA / AGENTS",
@@ -99,13 +111,10 @@ export default function Stack({ locale = "es" }: { locale?: Locale }) {
                 className="stack__tags"
                 role="list"
                 aria-label={g[locale]}
-                data-aria-es={g.es}
-                data-aria-en={g.en}
-                data-aria-fr={g.fr}
               >
                 {g.items.map((t) => (
-                  <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={t.label}>
-                    {t.label}
+                  <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={tagKey(t.label)}>
+                    {tagText(t.label, locale)}
                   </span>
                 ))}
               </div>
@@ -120,13 +129,10 @@ export default function Stack({ locale = "es" }: { locale?: Locale }) {
               className="stack__tags"
               role="list"
               aria-label={g[locale]}
-              data-aria-es={g.es}
-              data-aria-en={g.en}
-              data-aria-fr={g.fr}
             >
               {g.items.map((t) => (
-                <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={t.label}>
-                  {t.label}
+                <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={tagKey(t.label)}>
+                  {tagText(t.label, locale)}
                 </span>
               ))}
             </div>

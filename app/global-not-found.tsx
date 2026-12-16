@@ -4,16 +4,16 @@ import RootDocument from "@/components/RootDocument";
 import NotFoundTitle from "@/components/NotFoundTitle";
 import { SITE_URL } from "@/lib/seo";
 
-// Root not-found (→ 404.html in the static export). With multiple root layouts
-// there is no shared layout above the route groups, so this renders its own
-// document shell via RootDocument. metadataBase is set here too (no parent layout
-// provides it) so the inherited og:image resolves absolutely instead of localhost.
+// Global not-found (→ 404.html in the static export). Enabled via
+// `experimental.globalNotFound` in next.config.ts so Next.js does not wrap this
+// in a second fallback <html><body> shell when multiple root layouts exist.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "404",
+  robots: { index: false, follow: false },
 };
 
-export default function NotFound() {
+export default function GlobalNotFound() {
   return (
     <RootDocument lang="es">
       <main
@@ -29,7 +29,7 @@ export default function NotFound() {
         }}
       >
         <NotFoundTitle />
-        <p style={{ margin: 0, opacity: 0.8 }}>
+        <p style={{ margin: 0, color: "var(--ink-soft)" }}>
           Esta página no existe. · This page doesn’t exist. · Cette page n’existe pas.
         </p>
         <Link className="cvbtn" href="/">

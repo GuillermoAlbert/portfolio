@@ -115,9 +115,9 @@ export default function Experience({ locale = "es" }: { locale?: Locale }) {
               <T
                 locale={locale}
                 as="li"
-                es="Calidad continua con SonarQube, JUnit y tests de componentes Angular, en un equipo internacional (~10 pers.) bajo metodología Agile."
+                es="Calidad continua con SonarQube, JUnit y tests de componentes Angular, en un equipo internacional (~10 personas) bajo metodología Agile."
                 en="Continuous quality with SonarQube, JUnit and Angular component tests, in an international team (~10 people) using Agile."
-                fr="Qualité continue avec SonarQube, JUnit et tests de composants Angular, au sein d'une équipe internationale (~10 pers.) en méthodologie Agile."
+                fr="Qualité continue avec SonarQube, JUnit et tests de composants Angular, au sein d'une équipe internationale (~10 personnes) en méthodologie Agile."
               />
             </ul>
           </article>

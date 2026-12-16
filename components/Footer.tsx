@@ -10,9 +10,9 @@ export default function Footer({ locale = "es" }: { locale?: Locale }) {
         <span>© {new Date().getFullYear()} Guillermo Albert García</span>
         <T
           locale={locale}
-          es="Diseñado y construido en La Nucía, Alicante"
-          en="Designed &amp; built in La Nucía, Alicante"
-          fr="Conçu et développé à La Nucía, Alicante"
+          es="Diseñado y construido en Daroca, Zaragoza"
+          en="Designed &amp; built in Daroca, Zaragoza"
+          fr="Conçu et développé à Daroca, Saragosse"
         />
         <T
           locale={locale}

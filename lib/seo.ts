@@ -1,41 +1,86 @@
 import type { Metadata } from "next";
+import { LOCALE_PATHS, type Locale } from "@/lib/i18n";
 
 export const SITE_URL = "https://guillermoalbert.dev";
 
-// Reciprocal hreflang map. The three routes (/, /en, /fr) all declare the same
-// alternates so crawlers and AI engines can find every language version.
+// Reciprocal hreflang map, including x-default pointing to the canonical root.
+// The three routes (/, /en, /fr) all declare the same alternates so crawlers
+// and AI engines can find every language version.
 export const LANGUAGE_ALTERNATES = {
-  es: "/",
-  en: "/en",
-  fr: "/fr",
+  es: LOCALE_PATHS.es,
+  en: LOCALE_PATHS.en,
+  fr: LOCALE_PATHS.fr,
+  "x-default": LOCALE_PATHS.es,
 } as const;
-
-type Locale = keyof typeof LANGUAGE_ALTERNATES;
 
 const TITLE = "Guillermo Albert García — Backend-first Full Stack Developer";
 
 const DESCRIPTION: Record<Locale, string> = {
-  es: "Guillermo Albert García — Desarrollador Full Stack backend-first. Antes secuenciaba datos en un laboratorio; hoy despliego contenedores en producción.",
-  en: "Guillermo Albert García — Backend-first Full Stack Developer. I used to sequence data in a lab; now I deploy containers to production.",
-  fr: "Guillermo Albert García — Développeur Full Stack backend-first. Avant, je séquençais des données en laboratoire ; aujourd'hui je déploie des conteneurs en production.",
+  es: "Guillermo Albert García — Desarrollador Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Antes secuenciaba datos en un laboratorio; ahora convierto problemas reales en software que funciona.",
+  en: "Guillermo Albert García — Backend-first Full Stack Developer (Java, Spring Boot, Angular, PostgreSQL). I used to sequence data in a lab; now I turn real problems into software that works.",
+  fr: "Guillermo Albert García — Développeur Full Stack backend-first (Java, Spring Boot, Angular, PostgreSQL). Avant, je séquençais des données en laboratoire ; maintenant, je transforme de vrais problèmes en logiciels qui fonctionnent.",
 };
 
 const OG_LOCALE: Record<Locale, string> = { es: "es_ES", en: "en_GB", fr: "fr_FR" };
 
-// The build-time share image (app/opengraph-image.tsx) is served at this path.
-// Referenced explicitly because each route sets its own `openGraph`, which would
-// otherwise drop the auto-attached image on every locale. Resolved to an absolute
-// URL via `metadataBase` (set in each root layout via rootMetadata).
-// The ?v= busts social CDN caches (LinkedIn keeps the image cached by URL for
-// days; re-inspecting refreshes the tags but not the image) — bump it whenever
-// the card changes visibly.
-const OG_IMAGE = "/opengraph-image?v=3";
+// Each locale route owns its own build-time opengraph-image.tsx (1200×630),
+// which Next.js emits with a content hash and auto-wires into both og:image
+// and twitter:image as long as `images` is not overridden here.
+
+const KEYWORDS: Record<Locale, string[]> = {
+  es: [
+    "Guillermo Albert García",
+    "Backend-first Full Stack Developer",
+    "Full Stack Developer",
+    "Backend Developer",
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "PostgreSQL",
+    "Docker",
+    "Zaragoza",
+    "España",
+    "remoto",
+  ],
+  en: [
+    "Guillermo Albert García",
+    "Backend-first Full Stack Developer",
+    "Full Stack Developer",
+    "Backend Developer",
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "PostgreSQL",
+    "Docker",
+    "Zaragoza",
+    "Spain",
+    "remote",
+  ],
+  fr: [
+    "Guillermo Albert García",
+    "Backend-first Full Stack Developer",
+    "Développeur Full Stack",
+    "Développeur Backend",
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "PostgreSQL",
+    "Docker",
+    "Saragosse",
+    "Espagne",
+    "télétravail",
+  ],
+};
 
 // Per-locale metadata shared by the language routes. Relative URLs resolve
 // against `metadataBase` (set in each root layout via rootMetadata).
 export function localeMetadata(locale: Locale): Metadata {
-  const path = LANGUAGE_ALTERNATES[locale];
+  const path = LOCALE_PATHS[locale];
   const description = DESCRIPTION[locale];
+  const alternateLocale = (Object.keys(OG_LOCALE) as Locale[])
+    .filter((l) => l !== locale)
+    .map((l) => OG_LOCALE[l]);
+
   return {
     description,
     alternates: { canonical: path, languages: LANGUAGE_ALTERNATES },
@@ -46,37 +91,24 @@ export function localeMetadata(locale: Locale): Metadata {
       title: TITLE,
       description,
       locale: OG_LOCALE[locale],
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: TITLE }],
+      alternateLocale,
     },
-    twitter: { card: "summary_large_image", title: TITLE, description, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: TITLE, description },
   };
 }
 
 // Full metadata for a locale's root layout: the global, language-neutral fields
-// (title template, keywords, author, robots, metadataBase) merged with the
-// per-locale bits from localeMetadata (description, canonical, hreflang, og,
+// (title template, author, robots, metadataBase) merged with the per-locale
+// bits from localeMetadata (description, keywords, canonical, hreflang, og,
 // twitter). Each route group's root layout exports rootMetadata(locale).
 export function rootMetadata(locale: Locale): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: "Guillermo Albert García — Backend-first Full Stack Developer",
+      default: TITLE,
       template: "%s · Guillermo Albert García",
     },
-    keywords: [
-      "Guillermo Albert García",
-      "Backend-first Full Stack Developer",
-      "Full Stack Developer",
-      "Backend Developer",
-      "Java",
-      "Spring Boot",
-      "Angular",
-      "PostgreSQL",
-      "Docker",
-      "Zaragoza",
-      "España",
-      "remoto",
-    ],
+    keywords: KEYWORDS[locale],
     authors: [{ name: "Guillermo Albert García", url: SITE_URL }],
     creator: "Guillermo Albert García",
     robots: { index: true, follow: true },

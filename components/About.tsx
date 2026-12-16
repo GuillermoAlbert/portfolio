@@ -63,9 +63,6 @@ export default function About({ locale = "es" }: { locale?: Locale }) {
             data-d="1"
             data-stagger
             aria-label={locale === "en" ? "Facts" : locale === "fr" ? "Repères" : "Datos"}
-            data-aria-es="Datos"
-            data-aria-en="Facts"
-            data-aria-fr="Repères"
           >
             {/* Deliberately a summary, and deliberately redundant. Four of these
                 rows say something the page says again later — FOCUS and LANGS

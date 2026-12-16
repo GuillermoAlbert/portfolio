@@ -11,8 +11,7 @@ import Footer from "@/components/Footer";
 import { T, type Locale } from "@/lib/i18n";
 
 // The full page, shared by the language routes (/, /en, /fr). Each route passes
-// its locale so the static HTML is generated in the right language at build
-// time; the client toggle (Interactions.tsx) swaps it live via data-* attrs.
+// its locale so the static HTML is generated in the right language at build time.
 export default function Sections({ locale = "es" }: { locale?: Locale }) {
   return (
     <>

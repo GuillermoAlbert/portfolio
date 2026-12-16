@@ -1,18 +1,22 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { Locale } from "@/lib/i18n";
 
-export const dynamic = "force-static";
+// Shared builder for the per-locale build-time Open Graph cards (1200×630).
+// Each locale route renders its own `opengraph-image.tsx` so LinkedIn/Slack/X
+// previews match the shared route's language.
+export const OG_SIZE = { width: 1200, height: 630 };
+export const OG_CONTENT_TYPE = "image/png";
+export const OG_ALT = "Guillermo Albert García — Backend-first Full Stack Developer";
 
-// Build-time generated share image (1200×630), served at /opengraph-image and
-// shared by all locales (referenced explicitly in lib/seo.ts). Kept at the app
-// root — above the per-locale route groups — so every language points to the
-// same URL. Next auto-wires og:image + twitter:image.
-export const alt = "Guillermo Albert García — Backend-first Full Stack Developer";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const LOCATION: Record<Locale, string> = {
+  es: "Daroca, Zaragoza (ES)",
+  en: "Daroca, Zaragoza (ES)",
+  fr: "Daroca, Saragosse (ES)",
+};
 
-export default async function OpengraphImage() {
+export async function renderOpengraphImage(locale: Locale) {
   // The card mirrors the site's own type system so it reads as a capture of
   // the page: Space Grotesk Bold on the name (the hero's --display face) and
   // Hanken Grotesk for everything else (the body face). All statically
@@ -43,9 +47,8 @@ export default async function OpengraphImage() {
           fontFamily: "Hanken Grotesk",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 26, color: "#9fb4d4" }}>
-          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#34c27a" }} />
-          <div>Abierto a oportunidades · Daroca (ES)</div>
+        <div style={{ display: "flex", alignItems: "center", fontSize: 26, color: "#9fb4d4" }}>
+          <div>{LOCATION[locale]}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -60,14 +63,14 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#818ea4" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#8794aa" }}>
           <div>guillermoalbert.dev</div>
           <div>Java · Spring · Angular</div>
         </div>
       </div>
     ),
     {
-      ...size,
+      ...OG_SIZE,
       fonts: [
         { name: "Space Grotesk", data: display, style: "normal", weight: 700 },
         { name: "Hanken Grotesk", data: hanken, style: "normal", weight: 400 },

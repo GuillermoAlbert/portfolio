@@ -1,26 +1,41 @@
-import { T, LOCALES, type Locale } from "@/lib/i18n";
+import { T, LOCALES, LOCALE_NAMES, LOCALE_PATHS, type Locale } from "@/lib/i18n";
+
+const NAV_LABEL: Record<Locale, string> = {
+  es: "Secciones",
+  en: "Sections",
+  fr: "Sections",
+};
+
+const LANG_GROUP_LABEL: Record<Locale, string> = {
+  es: "Idioma",
+  en: "Language",
+  fr: "Langue",
+};
+
+const THEME_LABEL: Record<Locale, string> = {
+  es: "Cambiar tema",
+  en: "Toggle theme",
+  fr: "Changer le thème",
+};
+
+const MENU_LABEL: Record<Locale, string> = {
+  es: "Abrir menú de secciones",
+  en: "Open section menu",
+  fr: "Ouvrir le menu des sections",
+};
 
 export default function Topbar({ locale = "es" }: { locale?: Locale }) {
   return (
     <header className="topbar">
       <div className="container topbar__inner">
         <a className="brand" href="#top" aria-label="Guillermo Albert García">
-          <span className="brand__dot"></span>
+          <span className="brand__dot" aria-hidden="true"></span>
           <span>
             <b>Guillermo Albert</b>{" "}
             <span className="brand__domain">· guillermoalbert.dev</span>
           </span>
         </a>
-        {/* data-aria-* lets the language toggle rewrite the accessible name too;
-            without it the label stayed Spanish and got read out by an English or
-            French voice. The ternary stays as the no-JS default. See Interactions. */}
-        <nav
-          className="nav"
-          aria-label={locale === "es" ? "Secciones" : "Sections"}
-          data-aria-es="Secciones"
-          data-aria-en="Sections"
-          data-aria-fr="Sections"
-        >
+        <nav className="nav" aria-label={NAV_LABEL[locale]}>
           <div className="nav__sections" id="nav-sections">
             <a className="navlink" href="#about">
               <span className="idx">01</span>
@@ -47,24 +62,28 @@ export default function Topbar({ locale = "es" }: { locale?: Locale }) {
               <T locale={locale} es="Contacto" en="Contact" fr="Contact" />
             </a>
           </div>
-          <div className="langtoggle" role="group" aria-label="Idioma / Language / Langue">
+          {/* Real links between static routes (/, /en, /fr): crawlable internal
+              links, zero-JS fallback, and full <head>/JSON-LD sync per locale. */}
+          <div className="langtoggle" role="group" aria-label={LANG_GROUP_LABEL[locale]}>
             {LOCALES.map((l) => (
-              <button
+              <a
                 key={l}
-                type="button"
-                data-setlang={l}
+                href={LOCALE_PATHS[l]}
+                hrefLang={l}
+                lang={l}
                 className={l === locale ? "is-on" : undefined}
-                aria-pressed={l === locale}
+                aria-label={LOCALE_NAMES[l]}
+                aria-current={l === locale ? "page" : undefined}
               >
                 {l.toUpperCase()}
-              </button>
+              </a>
             ))}
           </div>
           <button
             type="button"
             className="iconbtn themetoggle"
             data-theme-toggle=""
-            aria-label="Cambiar tema / Toggle theme"
+            aria-label={THEME_LABEL[locale]}
             aria-pressed="false"
           >
             <svg
@@ -96,16 +115,7 @@ export default function Topbar({ locale = "es" }: { locale?: Locale }) {
           <button
             type="button"
             className="iconbtn navtoggle"
-            aria-label={
-              locale === "en"
-                ? "Open section menu"
-                : locale === "fr"
-                  ? "Ouvrir le menu des sections"
-                  : "Abrir menú de secciones"
-            }
-            data-aria-es="Abrir menú de secciones"
-            data-aria-en="Open section menu"
-            data-aria-fr="Ouvrir le menu des sections"
+            aria-label={MENU_LABEL[locale]}
             aria-expanded="false"
             aria-controls="nav-sections"
           >

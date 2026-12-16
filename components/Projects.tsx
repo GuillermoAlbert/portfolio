@@ -16,14 +16,9 @@ const TAGS_LABEL: Record<Locale, string> = {
 // A bare <div> is role=generic and cannot carry an accessible name, so the
 // label above was being dropped on the floor — role="list" (+ role="listitem"
 // children) gives it a role that exposes one, without needing the list-style
-// resets a real <ul> would. The three variants ride along as data-aria-* so
-// the language toggle can rewrite the label on switch; the per-locale value
-// is still rendered server-side for the no-JS case. See components/Interactions.tsx.
+// resets a real <ul> would.
 const tagsAria = (locale: Locale) => ({
   "aria-label": TAGS_LABEL[locale],
-  "data-aria-es": TAGS_LABEL.es,
-  "data-aria-en": TAGS_LABEL.en,
-  "data-aria-fr": TAGS_LABEL.fr,
 });
 
 // Visible echo of the Stack legend, scoped to tags for the same reason.
@@ -60,10 +55,9 @@ function TagsNote({ locale }: { locale: Locale }) {
 // file itself, so without JS it still opens the video. Same .btn as the other
 // cards' actions: one style per function.
 //
-// The route's language is rendered statically; the data-src/poster variants
-// let the language toggle swap the file (see components/Interactions.tsx).
+// Each language route renders its own video and WebP poster statically.
 const VIDEO = (l: Locale) => `/video/asistente-operativo-${l}.mp4`;
-const POSTER = (l: Locale) => `/video/asistente-operativo-${l}.jpg`;
+const POSTER = (l: Locale) => `/video/asistente-operativo-${l}.webp`;
 const VIDEO_LABEL: Record<Locale, string> = {
   es: "Vídeo de 1 minuto: cómo trabaja el asistente operativo",
   en: "1-minute video: how the operations assistant works",
@@ -83,16 +77,7 @@ function AssistantVideo({ locale }: { locale: Locale }) {
         height={720}
         src={VIDEO(locale)}
         poster={POSTER(locale)}
-        data-src-es={VIDEO("es")}
-        data-src-en={VIDEO("en")}
-        data-src-fr={VIDEO("fr")}
-        data-poster-es={POSTER("es")}
-        data-poster-en={POSTER("en")}
-        data-poster-fr={POSTER("fr")}
         aria-label={VIDEO_LABEL[locale]}
-        data-aria-es={VIDEO_LABEL.es}
-        data-aria-en={VIDEO_LABEL.en}
-        data-aria-fr={VIDEO_LABEL.fr}
       />
       <div className="card__media-foot">
         <a className="btn card__play" href={VIDEO(locale)} data-video-play>

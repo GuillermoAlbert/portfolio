@@ -42,7 +42,6 @@ export default function Contact({ locale = "es" }: { locale?: Locale }) {
           as="a"
           className="contact__email reveal"
           data-d="1"
-          data-mail=""
           href={`mailto:${email}`}
           es="hola<wbr>@guillermoalbert.dev"
           en="contact<wbr>@guillermoalbert.dev"
@@ -50,7 +49,7 @@ export default function Contact({ locale = "es" }: { locale?: Locale }) {
         />
 
         <div className="contact__row reveal" data-d="2">
-          <a className="cvbtn" data-cv="" href={`/cv/${cvFile(locale)}`} download={cvFile(locale)}>
+          <a className="cvbtn" href={`/cv/${cvFile(locale)}`} download={cvFile(locale)}>
             <T
               locale={locale}
               es="Descargar CV"
