@@ -1,1 +1,0 @@
-import{r as e}from"./apiClient-D3gOVt08.js";import{i as t}from"./useAnalystNav-DQ_DXzwf.js";import{t as n}from"./roles-y2Be7JqH.js";function r(){let r=e(e=>e.investmentsEnabled),i=e(e=>e.investmentOnlyMode),a=e(e=>e.role),{visible:o}=t();return{investmentsEnabled:r,investmentOnlyMode:i,analystVisible:o,isAdmin:n(a)}}export{r as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./react-BIvUqVsw.js";import{i as t}from"./apiClient-D3gOVt08.js";var n=e()(t(e=>({colorBlind:!1,setColorBlind:t=>e({colorBlind:t})}),{name:`argenta-daltonismo`}));export{n as t};

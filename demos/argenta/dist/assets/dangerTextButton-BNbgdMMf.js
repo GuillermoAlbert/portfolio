@@ -1,1 +1,0 @@
-import{c as e,l as t}from"./dist-BEllvoDt.js";var n=t(`inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-control px-3`,`text-label font-semibold text-neg hover:bg-surface-2`,e);export{n as t};
