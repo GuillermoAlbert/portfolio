@@ -44,9 +44,66 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
-  // Operations assistant — first and full width: the only project running for
-  // a real business, and it opens the section right after the "AI
-  // accelerates. Evidence decides." band with the same thesis in practice. No
+  // Argenta — first and full width: the core stack (Spring Boot, PostgreSQL)
+  // and the only project a visitor can try, via its demo. Household finances
+  // in daily use by two people. No names, server or production screenshots
+  // anywhere: the video and the demo show a made-up household, and — as with
+  // the assistant — the page doesn't say so (it reads as an excuse for a
+  // system that is real). The demo is the Argenta frontend built with a mock
+  // API adapter (no backend behind it), served by its own Worker on the
+  // subdomain.
+  // Figures: tests = backend `mvn -B -ntp test` (7,422) + frontend vitest
+  // (5,352), both green on 17 Dec 2026 (Argenta's scripts/puerta-verde.sh
+  // logs) = 12,774. The 494 E2E tests are left out: last count is 25 Nov.
+  {
+    id: "argenta",
+    wide: true,
+    // Year: the repo's first commit, 26 Mar 2026.
+    years: { es: "2026 — Presente", en: "2026 — Present", fr: "2026 — Aujourd'hui" },
+    title: "Argenta",
+    kicker: {
+      es: "Finanzas del hogar, en uso diario",
+      en: "Household finances, in daily use",
+      fr: "Finances du foyer, en usage quotidien",
+    },
+    desc: {
+      es: "Aplicación de finanzas personales en producción para dos personas: cuentas, gastos compartidos con reparto y una cartera de fondos medida con rigor (FIFO, TWR, XIRR), con radiografía de lo que hay dentro de cada fondo y un simulador con backtest y Montecarlo. Un asistente de Telegram convierte mensajes y notas de voz en operaciones.",
+      en: "A personal finance app in production for two people: accounts, shared expenses with splitting, and a fund portfolio measured properly (FIFO, TWR, XIRR), with an X-ray of what each fund holds and a simulator with backtesting and Monte Carlo. A Telegram assistant turns messages and voice notes into transactions.",
+      fr: "Application de finances personnelles en production pour deux personnes : comptes, dépenses partagées avec répartition et un portefeuille de fonds mesuré avec rigueur (FIFO, TWR, XIRR), avec une radiographie du contenu de chaque fonds et un simulateur avec backtest et Monte-Carlo. Un assistant Telegram transforme messages et notes vocales en opérations.",
+    },
+    metrics: [
+      { es: "<b>12.000+</b> tests automáticos", en: "<b>12,000+</b> automated tests", fr: "<b>12&nbsp;000+</b> tests automatisés" },
+      { es: "<b>LLM</b> con respaldo entre proveedores", en: "<b>LLM</b> with provider fallback", fr: "<b>LLM</b> avec bascule entre fournisseurs" },
+    ],
+    // The concept cut, recorded from the demo build; its sources live with
+    // the Argenta repo.
+    video: {
+      slug: "argenta",
+      label: {
+        es: "Vídeo de 1 minuto: un recorrido por Argenta",
+        en: "1-minute video: a tour of Argenta",
+        fr: "Vidéo d'une minute : une visite d'Argenta",
+      },
+    },
+    diagram: ArgentaDiagram,
+    tags: [
+      { label: "Spring Boot" },
+      { label: "PostgreSQL", kind: "db" },
+      { label: "Liquibase", kind: "db" },
+      { label: "React · Vite", kind: "ai-use" },
+      { label: "Python", kind: "ai-use" },
+      { label: "LLM", kind: "ai" },
+    ],
+    links: [
+      {
+        href: "https://argenta.guillermoalbert.dev",
+        label: { es: "Probar la demo", en: "Try the demo", fr: "Essayer la démo" },
+      },
+    ],
+  },
+
+  // Operations assistant — second and also full width, so the grid reads wide,
+  // wide, half, half. The only project running for a real business. No
   // sector, no company name: the business stays unrecognisable here, as it
   // does in the video. What leaves the network (checked in its repo, 18 Dec
   // 2026): the mailbox and its embeddings stay local; each model call carries
@@ -95,63 +152,6 @@ export const PROJECTS: Project[] = [
       { label: "pgvector", kind: "db" },
       { label: "React", kind: "ai-use" },
       { label: "Claude · OpenAI", kind: "ai" },
-    ],
-  },
-
-  // Argenta — second and also full width, so the grid reads wide, wide, half,
-  // half. Household finances in daily use by two people. No names, server or
-  // production screenshots anywhere: the video and the demo show a made-up
-  // household, and — as with the assistant — the page doesn't say so (it reads
-  // as an excuse for a system that is real). The demo is the Argenta frontend
-  // built with a mock API adapter (no backend behind it), served by its own
-  // Worker on the subdomain.
-  // Figures: tests = backend `mvn -B -ntp test` (7,422) + frontend vitest
-  // (5,352), both green on 17 Dec 2026 (Argenta's scripts/puerta-verde.sh
-  // logs) = 12,774. The 494 E2E tests are left out: last count is 25 Nov.
-  {
-    id: "argenta",
-    wide: true,
-    // Year: the repo's first commit, 26 Mar 2026.
-    years: { es: "2026 — Presente", en: "2026 — Present", fr: "2026 — Aujourd'hui" },
-    title: "Argenta",
-    kicker: {
-      es: "Finanzas del hogar, en uso diario",
-      en: "Household finances, in daily use",
-      fr: "Finances du foyer, en usage quotidien",
-    },
-    desc: {
-      es: "Aplicación de finanzas personales en producción para dos personas: cuentas, gastos compartidos con reparto y una cartera de fondos medida con rigor (FIFO, TWR, XIRR), con radiografía de lo que hay dentro de cada fondo y un simulador con backtest y Montecarlo. Un asistente de Telegram convierte mensajes y notas de voz en operaciones.",
-      en: "A personal finance app in production for two people: accounts, shared expenses with splitting, and a fund portfolio measured properly (FIFO, TWR, XIRR), with an X-ray of what each fund holds and a simulator with backtesting and Monte Carlo. A Telegram assistant turns messages and voice notes into transactions.",
-      fr: "Application de finances personnelles en production pour deux personnes : comptes, dépenses partagées avec répartition et un portefeuille de fonds mesuré avec rigueur (FIFO, TWR, XIRR), avec une radiographie du contenu de chaque fonds et un simulateur avec backtest et Monte-Carlo. Un assistant Telegram transforme messages et notes vocales en opérations.",
-    },
-    metrics: [
-      { es: "<b>12.000+</b> tests automáticos", en: "<b>12,000+</b> automated tests", fr: "<b>12&nbsp;000+</b> tests automatisés" },
-      { es: "<b>LLM</b> con respaldo entre proveedores", en: "<b>LLM</b> with provider fallback", fr: "<b>LLM</b> avec bascule entre fournisseurs" },
-    ],
-    // The concept cut, recorded from the demo build; its sources live with
-    // the Argenta repo.
-    video: {
-      slug: "argenta",
-      label: {
-        es: "Vídeo de 1 minuto: un recorrido por Argenta",
-        en: "1-minute video: a tour of Argenta",
-        fr: "Vidéo d'une minute : une visite d'Argenta",
-      },
-    },
-    diagram: ArgentaDiagram,
-    tags: [
-      { label: "Spring Boot" },
-      { label: "PostgreSQL", kind: "db" },
-      { label: "Liquibase", kind: "db" },
-      { label: "React · Vite", kind: "ai-use" },
-      { label: "Python", kind: "ai-use" },
-      { label: "LLM", kind: "ai" },
-    ],
-    links: [
-      {
-        href: "https://argenta.guillermoalbert.dev",
-        label: { es: "Probar la demo", en: "Try the demo", fr: "Essayer la démo" },
-      },
     ],
   },
 
