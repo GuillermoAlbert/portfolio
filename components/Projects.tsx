@@ -42,9 +42,9 @@ function TagsNote({ locale }: { locale: Locale }) {
 // other cards carry their diagram, and they never play on their own: the
 // hero's MethodDiagram is the only thing on this site allowed to move at rest
 // (motion layer 4), so this is click-to-play behind a poster. preload="none"
-// keeps the page weightless until someone asks for it. They start muted
-// because they are cut to be read without sound; any soundtrack is in the
-// native controls. Where each video comes from is noted with its project in
+// keeps the page weightless until someone asks for it. They play with sound:
+// playback only ever starts from a click (no autoplay), and a click is the
+// user gesture browsers require for audio, so there is no reason to mute. Where each video comes from is noted with its project in
 // lib/projects.tsx. What is made up in them (people, businesses, figures) is
 // never said on screen: it reads as an excuse for a system that is real and in
 // production, so the anonymity is silent.
@@ -75,7 +75,6 @@ function ProjectVideo({
       <video
         className="card__video"
         controls
-        muted
         playsInline
         preload="none"
         width={1280}
