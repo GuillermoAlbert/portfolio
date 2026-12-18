@@ -14,7 +14,7 @@ Portfolio personal de Guillermo Albert García, desarrollador full stack. Sitio 
 
 No usa el i18n de Next ni ninguna librería. Hay tres rutas estáticas (`/`, `/en`, `/fr`), cada una en su propio route group con su propio root layout, de modo que el HTML estático de cada ruta ya lleva el atributo `lang` correcto para crawlers que no ejecutan JavaScript.
 
-Sobre esa base, el cambio de idioma en vivo es client-side: cada texto se renderiza con el componente `T` (`lib/i18n.tsx`), que pinta un idioma en el HTML y lleva los tres como atributos `data-es`, `data-en` y `data-fr`. Al pulsar el selector de idioma, `Interactions.tsx` recorre esos nodos y los intercambia sin recargar la página. Los `aria-label` localizados siguen el mismo patrón con `data-aria-*`.
+Cada texto se escribe una vez, en los tres idiomas, con el componente `T` (`lib/i18n.tsx`), y cada ruta pinta solo el suyo: el HTML de cada página lleva un único idioma, con su `<title>`, metadatos, JSON-LD y tarjeta social a juego. El selector de idioma es un enlace a la ruta de ese idioma; no hay intercambio de textos en el navegador.
 
 ### Server components casi en todo
 
@@ -39,10 +39,13 @@ app/            Rutas: un route group por idioma, cada uno con su root layout
   (es)/ (en)/ (fr)/
   globals.css   Todo el sistema visual
 components/     Un componente por sección de la página, más el shell compartido
-lib/            i18n (componente T) y SEO (metadatos por idioma)
+lib/            i18n (componente T), SEO (metadatos por idioma) y projects.tsx: los
+                proyectos de «Trabajo seleccionado» como datos, que Projects.tsx pinta
+                con una sola plantilla (añadir un proyecto es añadir una entrada)
 public/cv/      Los tres CV descargables desde el sitio
-public/video/   Vídeo del asistente operativo (proyecto 01), uno por idioma, con su póster
+public/video/   Vídeos de los proyectos con vídeo, uno por idioma, con su póster
 worker/         Worker que sirve /video/* por trozos (byte ranges) para Safari
+demos/          Demos navegables de proyectos, cada una en su subdominio (ver su README)
 ```
 
 ## Desarrollo
@@ -57,8 +60,8 @@ npx wrangler dev  # sirve /out con el Worker, como en Cloudflare, en http://loca
 
 ## Deploy
 
-Cada push a `main` dispara un workflow de GitHub Actions que hace el build y publica `/out` como assets estáticos en Cloudflare Workers, con dominio propio y página 404 real (`wrangler.toml`).
+Cada push a `main` dispara un workflow de GitHub Actions que hace el build y publica, primero, cada demo de `demos/` en su propio Worker y subdominio (hoy `argenta.guillermoalbert.dev`, ver `demos/argenta/README.md`) y, después, `/out` como assets estáticos en Cloudflare Workers, con dominio propio y página 404 real (`wrangler.toml`). Ese orden hace que la web nunca enlace a una demo que no se ha podido publicar.
 
 Los assets estáticos de Workers responden siempre con el fichero entero, y Safari (Mac e iPhone) no reproduce vídeo si el servidor no sirve trozos (`206 Partial Content`). Por eso `/video/*`, y solo esa ruta (`run_worker_first`), pasa por `worker/videos.js`, que atiende la cabecera `Range`. Todo lo demás sale directo de los assets.
 
-Los vídeos se generan fuera de este repo, desde una composición HyperFrames (HTML + GSAP) con una versión por idioma; el procedimiento está en sus fuentes (`video-portfolio/traduccion/LEEME.md`).
+Los vídeos (1080p, con sonido al pulsar «Ver el vídeo»; nunca se reproducen solos) se generan fuera de este repo, cada uno en el repo de su proyecto: el del asistente es una composición HyperFrames (`marketing/video-portfolio/`, con su README y `traduccion/LEEME.md`) y el de Argenta, un render de su demo. Aquí solo se guardan el MP4 final y el póster WebP.
