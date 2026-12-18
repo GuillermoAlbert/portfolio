@@ -347,15 +347,70 @@ export function HomelabDiagram({ locale = "es" }: { locale?: Locale }) {
   );
 }
 
-// Operations assistant: what stays inside the business's own network and what
-// leaves it. Everything in the frame runs on its own machines (the RAG index,
-// the embeddings, the rules); the model sits outside, dashed, and only gets
-// what each answer needs. Nothing goes out without a person's click: the one
-// SMTP exit only runs on a named human confirmation, and the action is logged
-// before anything is sent.
+// Micro-icons for the two wide sketches, drawn at an (x, y) anchor so each
+// sketch's wide and narrow drawings share them.
+const IconCode = ({ x, y, accent }: { x: number; y: number; accent?: boolean }) => (
+  <path
+    className={accent ? "diag-icon diag-icon--accent" : "diag-icon"}
+    d={`M${x} ${y - 3} l-3 3 l3 3 M${x + 5} ${y - 3} l3 3 l-3 3`}
+  />
+);
+const IconClock = ({ x, y }: { x: number; y: number }) => (
+  <>
+    <circle className="diag-icon" cx={x} cy={y} r="3.6" />
+    <path className="diag-icon" d={`M${x} ${y - 2} v2 h1.8`} />
+  </>
+);
+const IconFork = ({ x, y }: { x: number; y: number }) => (
+  <path className="diag-icon diag-icon--accent" d={`M${x - 4} ${y} h4 l4 -4 h3 M${x} ${y} l4 4 h3`} />
+);
+const IconDb = ({ x, y }: { x: number; y: number }) => (
+  <>
+    <ellipse className="diag-icon" cx={x} cy={y - 3} rx="3.8" ry="1.6" />
+    <path className="diag-icon" d={`M${x - 3.8} ${y - 3} v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5`} />
+  </>
+);
+
+const IconCheck = ({ x, y }: { x: number; y: number }) => (
+  <path className="diag-icon" d={`M${x - 4} ${y} l3 3 l6 -7`} />
+);
+
+// Operations assistant, drawn like Argenta's sketch: what comes in, what runs
+// on the business's own network, and what is outside it (dashed). Inside, the
+// engine asks the local memory (the mailbox and its embeddings, never sent
+// anywhere) and hands every proposal to a person; outside, the models get only
+// what each answer needs, and nothing is sent without that person's click.
+// Blue marks where AI is involved, as in Argenta: the engine and the models.
 // Facts checked against the assistant's repo on 18 Dec 2026. No names, sector
-// or hosts: the business stays unrecognisable, as in the video.
+// or hosts: the business stays unrecognisable, as in the video. Figures (tests,
+// emails) live in the card's metrics, not here.
+const ASI = {
+  inputs: { es: "ENTRADAS", en: "INPUTS", fr: "ENTRÉES" },
+  own: { es: "RED PROPIA", en: "OWN NETWORK", fr: "RÉSEAU PROPRE" },
+  outside: { es: "FUERA", en: "OUTSIDE", fr: "EXTÉRIEUR" },
+  mail: { es: "correo", en: "email", fr: "e-mail" },
+  mailSub: { es: "y agenda", en: "and calendar", fr: "et agenda" },
+  voice: { es: "voz", en: "voice", fr: "voix" },
+  voiceSub: { es: "notas grabadas", en: "recorded notes", fr: "notes vocales" },
+  memory: { es: "memoria", en: "memory", fr: "mémoire" },
+  memorySub: { es: "búsqueda local", en: "local search", fr: "recherche locale" },
+  engine: { es: "motor", en: "engine", fr: "moteur" },
+  engineSub: { es: "prepara cada respuesta", en: "drafts every reply", fr: "prépare chaque réponse" },
+  you: { es: "tú confirmas", en: "you confirm", fr: "vous validez" },
+  models: { es: "modelos IA", en: "AI models", fr: "modèles IA" },
+  modelsSub: { es: "solo lo necesario", en: "only what it needs", fr: "le nécessaire" },
+  send: { es: "envío", en: "sending", fr: "envoi" },
+  sendSub: { es: "con tu clic", en: "on your click", fr: "sur votre clic" },
+  thesis1: {
+    es: "el correo y su memoria no salen de la red",
+    en: "the mailbox and its memory stay in-house",
+    fr: "le courrier et sa mémoire restent en interne",
+  },
+  thesis2: { es: "nada se envía sin tu visto bueno", en: "nothing is sent without your OK", fr: "rien ne part sans votre accord" },
+};
+
 export function AsistenteDiagram({ locale = "es" }: { locale?: Locale }) {
+  const L = { locale, as: "text" as const };
   return (
     <figure className="card__diagram" aria-hidden="true">
       <div className="card__diagram-head">
@@ -366,136 +421,139 @@ export function AsistenteDiagram({ locale = "es" }: { locale?: Locale }) {
           en="// architecture"
           fr="// architecture"
         />
-        <span className="card__diagram-tag mono">RAG · human-in-the-loop</span>
+        <span className="card__diagram-tag mono">Python · RAG</span>
       </div>
-      <svg viewBox="0 0 360 146" strokeWidth="1">
-        {/* ---- the business's own network ---- */}
-        <rect className="diag-box diag-box--frame" x="2" y="8" width="258" height="132" rx="2" />
-        <rect className="diag-frame-bar" x="2.5" y="8.5" width="257" height="20" rx="1.5" />
-        <line className="diag-frame-rule" x1="2" y1="28.5" x2="260" y2="28.5" />
-        <T
-          locale={locale}
-          as="text"
-          className="diag-note diag-note--start"
-          x="10"
-          y="21.5"
-          es="RED PROPIA"
-          en="OWN NETWORK"
-          fr="RÉSEAU PROPRE"
-        />
 
-        {/* row 1: inputs → the rules engine */}
-        <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="10" y="36" width="112" height="32" rx="2" />
-          <T locale={locale} as="text" className="diag-label" x="66" y="51" es="entradas" en="inputs" fr="entrées" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="66"
-            y="62"
-            es="correo, agenda, voz"
-            en="email, calendar, voice"
-            fr="e-mail, agenda, voix"
-          />
-        </g>
-
-        <line className="diag-wire" x1="122" y1="52" x2="128" y2="52" />
-        <path className="diag-head" d="M129 48 l6 4 -6 4" />
+      {/* ================= wide: three columns ================= */}
+      <svg className="diag-svg--wide" viewBox="0 0 360 176" strokeWidth="1">
+        <T {...L} className="diag-note diag-note--start" x="2" y="21.5" {...ASI.inputs} />
+        <T {...L} className="diag-note diag-note--start" x="272" y="21.5" {...ASI.outside} />
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="136" y="36" width="116" height="32" rx="2" />
-          <path className="diag-icon" d="M145 47 l-3 3 l3 3 M150 47 l3 3 l-3 3" />
-          <text className="diag-label" x="200" y="51">FastAPI</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="200"
-            y="62"
-            es="reglas · ejecutor"
-            en="rules · executor"
-            fr="règles · exécuteur"
-          />
+          <rect className="diag-box diag-box--fill" x="2" y="36" width="76" height="30" rx="2" />
+          <T {...L} className="diag-label" x="40" y="50" {...ASI.mail} />
+          <T {...L} className="diag-sub" x="40" y="60" {...ASI.mailSub} />
         </g>
-
-        {/* the engine asks the local index (elbow left, under the inputs) */}
-        <path className="diag-wire" d="M150 68 v12 h-84 v10" />
-        <path className="diag-head" d="M62 90 l4 6 4 -6" />
-
-        {/* the engine hands every proposal to a person */}
-        <line className="diag-wire" x1="226" y1="68" x2="226" y2="90" />
-        <path className="diag-head" d="M222 90 l4 6 4 -6" />
-
-        {/* row 2: the local index · the person */}
+        <line className="diag-wire" x1="78" y1="51" x2="84" y2="51" />
+        <path className="diag-head" d="M85 47 l6 4 -6 4" />
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="10" y="96" width="112" height="32" rx="2" />
-          <ellipse className="diag-icon" cx="21" cy="106" rx="3.8" ry="1.6" />
-          <path className="diag-icon" d="M17.2 106 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
-          <text className="diag-label" x="72" y="111">pgvector</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="72"
-            y="122"
-            es="embeddings locales"
-            en="local embeddings"
-            fr="embeddings locaux"
-          />
+          <rect className="diag-box diag-box--fill" x="2" y="74" width="76" height="30" rx="2" />
+          <T {...L} className="diag-label" x="40" y="88" {...ASI.voice} />
+          <T {...L} className="diag-sub" x="40" y="98" {...ASI.voiceSub} />
         </g>
+        <line className="diag-wire" x1="78" y1="89" x2="84" y2="89" />
+        <path className="diag-head" d="M85 85 l6 4 -6 4" />
+
+        <rect className="diag-box diag-box--frame" x="90" y="8" width="166" height="140" rx="2" />
+        <rect className="diag-frame-bar" x="90.5" y="8.5" width="165" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="90" y1="28.5" x2="256" y2="28.5" />
+        <T {...L} className="diag-note diag-note--start" x="98" y="21.5" {...ASI.own} />
+        <text className="diag-note diag-note--end diag-accent" x="248" y="21.5">FastAPI</text>
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill diag-box--accent" x="136" y="96" width="116" height="32" rx="2" />
-          <path className="diag-icon diag-icon--accent" d="M143 112 l3 3 l6 -7" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-label"
-            x="200"
-            y="111"
-            es="tú confirmas"
-            en="you confirm"
-            fr="vous validez"
-          />
-          <text className="diag-sub" x="200" y="122">panel · Telegram</text>
+          <rect className="diag-box diag-box--fill" x="98" y="36" width="150" height="30" rx="2" />
+          <IconDb x={108} y={50} />
+          <T {...L} className="diag-label" x="177" y="50" {...ASI.memory} />
+          <T {...L} className="diag-sub" x="177" y="60" {...ASI.memorySub} />
+        </g>
+        {/* the engine asks the memory, and hands every proposal to a person */}
+        <path className="diag-head" d="M169 72 l4 -5 4 5" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="98" y="74" width="150" height="30" rx="2" />
+          <IconCode x={105} y={89} accent />
+          <T {...L} className="diag-label" x="177" y="88" {...ASI.engine} />
+          <T {...L} className="diag-sub" x="177" y="98" {...ASI.engineSub} />
+        </g>
+        <path className="diag-head" d="M169 106 l4 5 4 -5" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="98" y="112" width="150" height="30" rx="2" />
+          <IconCheck x={108} y={127} />
+          <T {...L} className="diag-label" x="177" y="126" {...ASI.you} />
+          <text className="diag-sub" x="177" y="136">panel · Telegram</text>
         </g>
 
-        {/* ---- outside: the model, and what leaves only with a click ---- */}
-        <line className="diag-wire" x1="252" y1="52" x2="264" y2="52" />
-        <path className="diag-head" d="M265 48 l6 4 -6 4" />
+        <line className="diag-wire" x1="248" y1="89" x2="265" y2="89" />
+        <path className="diag-head" d="M266 85 l6 4 -6 4" />
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="272" y="36" width="86" height="32" rx="2" />
-          <text className="diag-label" x="315" y="51">LLM</text>
-          <text className="diag-sub" x="315" y="62">Claude · OpenAI</text>
+          <rect className="diag-box diag-box--dashed diag-box--accent" x="272" y="74" width="86" height="30" rx="2" />
+          <T {...L} className="diag-label" x="315" y="88" {...ASI.models} />
+          <T {...L} className="diag-sub" x="315" y="98" {...ASI.modelsSub} />
         </g>
-        <T
-          locale={locale}
-          as="text"
-          className="diag-sub"
-          x="315"
-          y="80"
-          es="solo lo necesario"
-          en="only what it needs"
-          fr="le strict nécessaire"
-        />
+        <line className="diag-wire" x1="248" y1="127" x2="265" y2="127" />
+        <path className="diag-head" d="M266 123 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="272" y="112" width="86" height="30" rx="2" />
+          <T {...L} className="diag-label" x="315" y="126" {...ASI.send} />
+          <T {...L} className="diag-sub" x="315" y="136" {...ASI.sendSub} />
+        </g>
 
-        <line className="diag-wire" x1="252" y1="112" x2="264" y2="112" />
-        <path className="diag-head" d="M265 108 l6 4 -6 4" />
+        <T {...L} className="diag-sub" x="180" y="163" {...ASI.thesis1} />
+        <T {...L} className="diag-sub diag-accent" x="180" y="172" {...ASI.thesis2} />
+      </svg>
+
+      {/* ================= narrow: one column ================= */}
+      <svg className="diag-svg--narrow" viewBox="0 0 230 290" strokeWidth="1">
+        <T {...L} className="diag-note diag-note--start" x="2" y="10" {...ASI.inputs} />
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="272" y="96" width="86" height="32" rx="2" />
-          <T locale={locale} as="text" className="diag-label" x="315" y="111" es="salida" en="out" fr="sortie" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="315"
-            y="122"
-            es="con tu clic"
-            en="on your click"
-            fr="sur votre clic"
-          />
+          <rect className="diag-box diag-box--fill" x="2" y="16" width="108" height="30" rx="2" />
+          <T {...L} className="diag-label" x="56" y="30" {...ASI.mail} />
+          <T {...L} className="diag-sub" x="56" y="40" {...ASI.mailSub} />
         </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="120" y="16" width="108" height="30" rx="2" />
+          <T {...L} className="diag-label" x="174" y="30" {...ASI.voice} />
+          <T {...L} className="diag-sub" x="174" y="40" {...ASI.voiceSub} />
+        </g>
+        <path className="diag-wire" d="M56 46 v7 M174 46 v7" />
+        <path className="diag-head" d="M52 54 l4 6 4 -6" />
+        <path className="diag-head" d="M170 54 l4 6 4 -6" />
+
+        <rect className="diag-box diag-box--frame" x="2" y="60" width="226" height="142" rx="2" />
+        <rect className="diag-frame-bar" x="2.5" y="60.5" width="225" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="2" y1="80.5" x2="228" y2="80.5" />
+        <T {...L} className="diag-note diag-note--start" x="10" y="73.5" {...ASI.own} />
+        <text className="diag-note diag-note--end diag-accent" x="220" y="73.5">FastAPI</text>
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="88" width="196" height="30" rx="2" />
+          <IconDb x={20} y={102} />
+          <T {...L} className="diag-label" x="112" y="102" {...ASI.memory} />
+          <T {...L} className="diag-sub" x="112" y="112" {...ASI.memorySub} />
+        </g>
+        <path className="diag-head" d="M104 124 l4 -5 4 5" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="10" y="126" width="196" height="30" rx="2" />
+          <IconCode x={17} y={141} accent />
+          <T {...L} className="diag-label" x="112" y="140" {...ASI.engine} />
+          <T {...L} className="diag-sub" x="112" y="150" {...ASI.engineSub} />
+        </g>
+        <path className="diag-head" d="M104 158 l4 5 4 -5" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="164" width="196" height="30" rx="2" />
+          <IconCheck x={20} y={179} />
+          <T {...L} className="diag-label" x="112" y="178" {...ASI.you} />
+          <text className="diag-sub" x="112" y="188">panel · Telegram</text>
+        </g>
+
+        {/* the engine reaches the models down the right gutter; the send
+            leaves from the person's box */}
+        <path className="diag-wire" d="M206 141 h11 v80 M55 194 v27" />
+        <path className="diag-head" d="M213 221 l4 6 4 -6" />
+        <path className="diag-head" d="M51 221 l4 6 4 -6" />
+        <T {...L} className="diag-note diag-note--start" x="2" y="216" {...ASI.outside} />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="2" y="227" width="106" height="30" rx="2" />
+          <T {...L} className="diag-label" x="55" y="241" {...ASI.send} />
+          <T {...L} className="diag-sub" x="55" y="251" {...ASI.sendSub} />
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed diag-box--accent" x="122" y="227" width="106" height="30" rx="2" />
+          <T {...L} className="diag-label" x="170" y="241" {...ASI.models} />
+          <T {...L} className="diag-sub" x="170" y="251" {...ASI.modelsSub} />
+        </g>
+
+        <T {...L} className="diag-sub" x="115" y="274" {...ASI.thesis1} />
+        <T {...L} className="diag-sub diag-accent" x="115" y="284" {...ASI.thesis2} />
       </svg>
     </figure>
   );
@@ -515,8 +573,9 @@ export function AsistenteDiagram({ locale = "es" }: { locale?: Locale }) {
 // Telegram voice goes through the router like any other AI task. No machine or
 // local model names. Facts checked against the Argenta repo on 18 Dec 2026.
 //
-// Two drawings of the same thing: three columns from 621px, a vertical stack
-// below. Shrinking the wide one to a phone put its subtitles at ~6.6px.
+// Two drawings of the same thing, like the assistant's: three columns from
+// 621px, a vertical stack below. Shrunk onto a phone, the wide drawing put its
+// subtitles at ~6.6px.
 const ARG = {
   inputs: { es: "ENTRADAS", en: "INPUTS", fr: "ENTRÉES" },
   services: { es: "SERVICIOS", en: "SERVICES", fr: "SERVICES" },
@@ -538,26 +597,6 @@ const ARG = {
   },
   thesis2: { es: "la IA solo redacta y conversa", en: "AI only writes and talks", fr: "l'IA ne fait que rédiger et dialoguer" },
 };
-
-// Micro-icons, drawn at an (x, y) anchor so both layouts share them.
-const IconCode = ({ x, y }: { x: number; y: number }) => (
-  <path className="diag-icon" d={`M${x} ${y - 3} l-3 3 l3 3 M${x + 5} ${y - 3} l3 3 l-3 3`} />
-);
-const IconClock = ({ x, y }: { x: number; y: number }) => (
-  <>
-    <circle className="diag-icon" cx={x} cy={y} r="3.6" />
-    <path className="diag-icon" d={`M${x} ${y - 2} v2 h1.8`} />
-  </>
-);
-const IconFork = ({ x, y }: { x: number; y: number }) => (
-  <path className="diag-icon diag-icon--accent" d={`M${x - 4} ${y} h4 l4 -4 h3 M${x} ${y} l4 4 h3`} />
-);
-const IconDb = ({ x, y }: { x: number; y: number }) => (
-  <>
-    <ellipse className="diag-icon" cx={x} cy={y - 3} rx="3.8" ry="1.6" />
-    <path className="diag-icon" d={`M${x - 3.8} ${y - 3} v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5`} />
-  </>
-);
 
 export function ArgentaDiagram({ locale = "es" }: { locale?: Locale }) {
   const L = { locale, as: "text" as const };
