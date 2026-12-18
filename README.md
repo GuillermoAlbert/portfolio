@@ -45,7 +45,6 @@ lib/            i18n (componente T), SEO (metadatos por idioma) y projects.tsx: 
 public/cv/      Los tres CV descargables desde el sitio
 public/video/   Vídeos de los proyectos con vídeo, uno por idioma, con su póster
 worker/         Worker que sirve /video/* por trozos (byte ranges) para Safari
-demos/          Demos navegables de proyectos, cada una en su subdominio (ver su README)
 ```
 
 ## Desarrollo
@@ -60,7 +59,9 @@ npx wrangler dev  # sirve /out con el Worker, como en Cloudflare, en http://loca
 
 ## Deploy
 
-Cada push a `main` dispara un workflow de GitHub Actions que hace el build y publica, primero, cada demo de `demos/` en su propio Worker y subdominio (hoy `argenta.guillermoalbert.dev`, ver `demos/argenta/README.md`) y, después, `/out` como assets estáticos en Cloudflare Workers, con dominio propio y página 404 real (`wrangler.toml`). Ese orden hace que la web nunca enlace a una demo que no se ha podido publicar.
+Cada push a `main` dispara un workflow de GitHub Actions que hace el build y publica `/out` como assets estáticos en Cloudflare Workers, con dominio propio y página 404 real (`wrangler.toml`).
+
+Las demos de los proyectos no viven aquí: cada una es un Worker aparte en su subdominio, publicado desde el repo de su proyecto (la de Argenta, `argenta.guillermoalbert.dev`, desde el repo de Argenta). La web solo enlaza a ellas.
 
 Los assets estáticos de Workers responden siempre con el fichero entero, y Safari (Mac e iPhone) no reproduce vídeo si el servidor no sirve trozos (`206 Partial Content`). Por eso `/video/*`, y solo esa ruta (`run_worker_first`), pasa por `worker/videos.js`, que atiende la cabecera `Range`. Todo lo demás sale directo de los assets.
 
