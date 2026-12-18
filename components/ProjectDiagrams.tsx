@@ -501,15 +501,66 @@ export function AsistenteDiagram({ locale = "es" }: { locale?: Locale }) {
   );
 }
 
-// Argenta: one Spring Boot monolith in the middle. The core computes every
-// figure deterministically; the scheduled jobs and the AI router live in the
-// same process, and the model only writes or interprets on top, picked per
-// task with up to two fallbacks. The web and the Telegram bot are two doors
-// into that same core (the bot is a module of the backend, not a service).
-// The fund X-ray is the one separate process: a local Python sidecar the
-// weekly job calls over HTTP. Facts checked against the Argenta repo on
-// 18 Dec 2026; the public source of fund data is left unnamed on purpose.
+// Argenta: what comes in, the one Spring Boot application, and what it uses.
+// Inputs (web, Telegram) are part of the system, so solid; dashed is kept for
+// what is not ours, as in the assistant's sketch: the AI providers. Blue marks
+// the only two places AI is involved (the router and the models): every figure
+// comes from the core, without AI, and the line under the drawing says so.
+// The services hang off one bus from the application's edge, not row to row:
+// everything uses the database, and the fund-composition sidecar (the one
+// piece in Python) is called by the core, weekly and on demand, so row pairs
+// would say false things. No arrows inside the frame either: the core, the
+// jobs and the router call each other every which way, and arrows there read
+// as a chain of command. Only the router reaches the models.
+// Telegram voice goes through the router like any other AI task. No machine or
+// local model names. Facts checked against the Argenta repo on 18 Dec 2026.
+//
+// Two drawings of the same thing: three columns from 621px, a vertical stack
+// below. Shrinking the wide one to a phone put its subtitles at ~6.6px.
+const ARG = {
+  inputs: { es: "ENTRADAS", en: "INPUTS", fr: "ENTRÉES" },
+  services: { es: "SERVICIOS", en: "SERVICES", fr: "SERVICES" },
+  voice: { es: "texto y voz", en: "text and voice", fr: "texte et voix" },
+  core: { es: "núcleo", en: "core", fr: "noyau" },
+  coreSub: { es: "los cálculos, sin IA", en: "every figure, no AI", fr: "les calculs, sans IA" },
+  jobs: { es: "tareas", en: "jobs", fr: "tâches" },
+  jobsSub: { es: "~30 automáticas", en: "~30 scheduled", fr: "~30 planifiées" },
+  router: { es: "router IA", en: "AI router", fr: "routeur IA" },
+  routerSub: { es: "elige proveedor y respaldo", en: "picks provider and fallback", fr: "choisit modèle et secours" },
+  data: { es: "datos", en: "data", fr: "données" },
+  funds: { es: "composición", en: "holdings", fr: "composition" },
+  fundsSub: { es: "de fondos · Python", en: "of funds · Python", fr: "des fonds · Python" },
+  models: { es: "modelos IA", en: "AI models", fr: "modèles IA" },
+  thesis1: {
+    es: "los números los calcula el código",
+    en: "the code computes every number",
+    fr: "le code calcule tous les chiffres",
+  },
+  thesis2: { es: "la IA solo redacta y conversa", en: "AI only writes and talks", fr: "l'IA ne fait que rédiger et dialoguer" },
+};
+
+// Micro-icons, drawn at an (x, y) anchor so both layouts share them.
+const IconCode = ({ x, y }: { x: number; y: number }) => (
+  <path className="diag-icon" d={`M${x} ${y - 3} l-3 3 l3 3 M${x + 5} ${y - 3} l3 3 l-3 3`} />
+);
+const IconClock = ({ x, y }: { x: number; y: number }) => (
+  <>
+    <circle className="diag-icon" cx={x} cy={y} r="3.6" />
+    <path className="diag-icon" d={`M${x} ${y - 2} v2 h1.8`} />
+  </>
+);
+const IconFork = ({ x, y }: { x: number; y: number }) => (
+  <path className="diag-icon diag-icon--accent" d={`M${x - 4} ${y} h4 l4 -4 h3 M${x} ${y} l4 4 h3`} />
+);
+const IconDb = ({ x, y }: { x: number; y: number }) => (
+  <>
+    <ellipse className="diag-icon" cx={x} cy={y - 3} rx="3.8" ry="1.6" />
+    <path className="diag-icon" d={`M${x - 3.8} ${y - 3} v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5`} />
+  </>
+);
+
 export function ArgentaDiagram({ locale = "es" }: { locale?: Locale }) {
+  const L = { locale, as: "text" as const };
   return (
     <figure className="card__diagram" aria-hidden="true">
       <div className="card__diagram-head">
@@ -522,118 +573,152 @@ export function ArgentaDiagram({ locale = "es" }: { locale?: Locale }) {
         />
         <span className="card__diagram-tag mono">Java 21 · JWT</span>
       </div>
-      <svg viewBox="0 0 360 152" strokeWidth="1">
-        {/* ---- two clients, one core ---- */}
+
+      {/* ================= wide: three columns ================= */}
+      <svg className="diag-svg--wide" viewBox="0 0 360 176" strokeWidth="1">
+        <T {...L} className="diag-note diag-note--start" x="2" y="21.5" {...ARG.inputs} />
+        <T {...L} className="diag-note diag-note--start" x="272" y="21.5" {...ARG.services} />
+
+        {/* inputs → the application */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="36" width="92" height="30" rx="2" />
-          <text className="diag-label" x="48" y="50">web · PWA</text>
-          <text className="diag-sub" x="48" y="60">React · Vite</text>
+          <rect className="diag-box diag-box--fill" x="2" y="36" width="76" height="30" rx="2" />
+          <text className="diag-label" x="40" y="50">web</text>
+          <text className="diag-sub" x="40" y="60">React · PWA</text>
         </g>
-        <line className="diag-wire" x1="94" y1="46" x2="106" y2="46" />
-        <path className="diag-head" d="M107 42 l6 4 -6 4" />
+        <line className="diag-wire" x1="78" y1="51" x2="84" y2="51" />
+        <path className="diag-head" d="M85 47 l6 4 -6 4" />
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="74" width="92" height="30" rx="2" />
-          <text className="diag-label" x="48" y="88">Telegram</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="48"
-            y="98"
-            es="texto · voz"
-            en="text · voice"
-            fr="texte · voix"
-          />
+          <rect className="diag-box diag-box--fill" x="2" y="74" width="76" height="30" rx="2" />
+          <text className="diag-label" x="40" y="88">Telegram</text>
+          <T {...L} className="diag-sub" x="40" y="98" {...ARG.voice} />
         </g>
-        <path className="diag-wire" d="M94 89 h4 v-31 h8" />
-        <path className="diag-head" d="M107 54 l6 4 -6 4" />
+        <line className="diag-wire" x1="78" y1="89" x2="84" y2="89" />
+        <path className="diag-head" d="M85 85 l6 4 -6 4" />
 
-        {/* ---- the monolith ---- */}
-        <rect className="diag-box diag-box--frame" x="106" y="8" width="148" height="140" rx="2" />
-        <rect className="diag-frame-bar" x="106.5" y="8.5" width="147" height="20" rx="1.5" />
-        <line className="diag-frame-rule" x1="106" y1="28.5" x2="254" y2="28.5" />
-        <text className="diag-note diag-note--start" x="114" y="21.5">SPRING BOOT</text>
-        <T
-          locale={locale}
-          as="text"
-          className="diag-note diag-note--end diag-accent"
-          x="246"
-          y="21.5"
-          es="monolito"
-          en="monolith"
-          fr="monolithe"
-        />
+        {/* the application */}
+        <rect className="diag-box diag-box--frame" x="90" y="8" width="166" height="140" rx="2" />
+        <rect className="diag-frame-bar" x="90.5" y="8.5" width="165" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="90" y1="28.5" x2="256" y2="28.5" />
+        <text className="diag-note diag-note--start" x="98" y="21.5">ARGENTA</text>
+        <text className="diag-note diag-note--end diag-accent" x="248" y="21.5">Spring Boot</text>
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="114" y="36" width="132" height="30" rx="2" />
-          <path className="diag-icon" d="M123 47 l-3 3 l3 3 M128 47 l3 3 l-3 3" />
-          <T locale={locale} as="text" className="diag-label" x="184" y="50" es="núcleo" en="core" fr="noyau" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="184"
-            y="60"
-            es="cifras deterministas"
-            en="deterministic figures"
-            fr="chiffres déterministes"
-          />
+          <rect className="diag-box diag-box--fill" x="98" y="36" width="150" height="30" rx="2" />
+          <IconCode x={108} y={50} />
+          <T {...L} className="diag-label" x="177" y="50" {...ARG.core} />
+          <T {...L} className="diag-sub" x="177" y="60" {...ARG.coreSub} />
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="98" y="74" width="150" height="30" rx="2" />
+          <IconClock x={107} y={89} />
+          <T {...L} className="diag-label" x="177" y="88" {...ARG.jobs} />
+          <T {...L} className="diag-sub" x="177" y="98" {...ARG.jobsSub} />
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="98" y="112" width="150" height="30" rx="2" />
+          <IconFork x={107} y={127} />
+          <T {...L} className="diag-label" x="177" y="126" {...ARG.router} />
+          <T {...L} className="diag-sub" x="177" y="136" {...ARG.routerSub} />
         </g>
 
-        {/* the jobs drive the core and the router */}
-        <path className="diag-head" d="M176 72 l4 -5 4 5" />
+        {/* one bus from the application's edge to the data and the funds */}
+        <path className="diag-wire" d="M256 70 h6 M262 51 v38 M262 51 h3 M262 89 h3" />
+        <path className="diag-head" d="M266 47 l6 4 -6 4" />
+        <path className="diag-head" d="M266 85 l6 4 -6 4" />
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="114" y="74" width="132" height="30" rx="2" />
-          <circle className="diag-icon" cx="123" cy="89" r="3.6" />
-          <path className="diag-icon" d="M123 87 v2 h1.8" />
-          <T locale={locale} as="text" className="diag-label" x="184" y="88" es="tareas" en="jobs" fr="tâches" />
-          <text className="diag-sub" x="184" y="98">@Scheduled · ~30</text>
+          <rect className="diag-box diag-box--fill" x="272" y="36" width="86" height="30" rx="2" />
+          <IconDb x={281} y={50} />
+          <T {...L} className="diag-label" x="320" y="50" {...ARG.data} />
+          <text className="diag-sub" x="320" y="60">PostgreSQL</text>
         </g>
-        <path className="diag-head" d="M176 106 l4 5 4 -5" />
-
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill diag-box--accent" x="114" y="112" width="132" height="30" rx="2" />
-          <path className="diag-icon diag-icon--accent" d="M119 127 h4 l4 -4 h3 M123 127 l4 4 h3" />
-          <T locale={locale} as="text" className="diag-label" x="184" y="126" es="router IA" en="AI router" fr="routeur IA" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="184"
-            y="136"
-            es="proveedor + 2 respaldos"
-            en="provider + 2 fallbacks"
-            fr="fournisseur + 2 secours"
-          />
+          <rect className="diag-box diag-box--fill" x="272" y="74" width="86" height="30" rx="2" />
+          <T {...L} className="diag-label" x="315" y="88" {...ARG.funds} />
+          <T {...L} className="diag-sub" x="315" y="98" {...ARG.fundsSub} />
         </g>
 
-        {/* ---- what the monolith talks to ---- */}
-        <line className="diag-wire" x1="246" y1="51" x2="258" y2="51" />
-        <path className="diag-head" d="M259 47 l6 4 -6 4" />
+        {/* the router is the only way to a model */}
+        <line className="diag-wire" x1="248" y1="127" x2="265" y2="127" />
+        <path className="diag-head" d="M266 123 l6 4 -6 4" />
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="266" y="36" width="92" height="30" rx="2" />
-          <ellipse className="diag-icon" cx="275" cy="46" rx="3.8" ry="1.6" />
-          <path className="diag-icon" d="M271.2 46 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
-          <text className="diag-label" x="318" y="50">PostgreSQL</text>
-          <text className="diag-sub" x="318" y="60">Liquibase</text>
+          <rect className="diag-box diag-box--dashed diag-box--accent" x="272" y="112" width="86" height="30" rx="2" />
+          <T {...L} className="diag-label" x="315" y="126" {...ARG.models} />
+          <text className="diag-sub" x="315" y="136">Claude, OpenAI…</text>
         </g>
 
-        <line className="diag-wire" x1="246" y1="89" x2="258" y2="89" />
-        <path className="diag-head" d="M259 85 l6 4 -6 4" />
+        <T {...L} className="diag-sub" x="180" y="163" {...ARG.thesis1} />
+        <T {...L} className="diag-sub diag-accent" x="180" y="172" {...ARG.thesis2} />
+      </svg>
+
+      {/* ================= narrow: one column ================= */}
+      <svg className="diag-svg--narrow" viewBox="0 0 230 324" strokeWidth="1">
+        <T {...L} className="diag-note diag-note--start" x="2" y="10" {...ARG.inputs} />
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="266" y="74" width="92" height="30" rx="2" />
-          <text className="diag-label" x="312" y="88">X-Ray</text>
-          <text className="diag-sub" x="312" y="98">Python · FastAPI</text>
+          <rect className="diag-box diag-box--fill" x="2" y="16" width="108" height="30" rx="2" />
+          <text className="diag-label" x="56" y="30">web</text>
+          <text className="diag-sub" x="56" y="40">React · PWA</text>
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="120" y="16" width="108" height="30" rx="2" />
+          <text className="diag-label" x="174" y="30">Telegram</text>
+          <T {...L} className="diag-sub" x="174" y="40" {...ARG.voice} />
+        </g>
+        <path className="diag-wire" d="M56 46 v7 M174 46 v7" />
+        <path className="diag-head" d="M52 54 l4 6 4 -6" />
+        <path className="diag-head" d="M170 54 l4 6 4 -6" />
+
+        <rect className="diag-box diag-box--frame" x="2" y="60" width="226" height="142" rx="2" />
+        <rect className="diag-frame-bar" x="2.5" y="60.5" width="225" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="2" y1="80.5" x2="228" y2="80.5" />
+        <text className="diag-note diag-note--start" x="10" y="73.5">ARGENTA</text>
+        <text className="diag-note diag-note--end diag-accent" x="220" y="73.5">Spring Boot</text>
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="88" width="210" height="30" rx="2" />
+          <IconCode x={20} y={102} />
+          <T {...L} className="diag-label" x="119" y="102" {...ARG.core} />
+          <T {...L} className="diag-sub" x="119" y="112" {...ARG.coreSub} />
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="126" width="210" height="30" rx="2" />
+          <IconClock x={19} y={141} />
+          <T {...L} className="diag-label" x="119" y="140" {...ARG.jobs} />
+          <T {...L} className="diag-sub" x="119" y="150" {...ARG.jobsSub} />
+        </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="10" y="164" width="210" height="30" rx="2" />
+          <IconFork x={19} y={179} />
+          <T {...L} className="diag-label" x="119" y="178" {...ARG.router} />
+          <T {...L} className="diag-sub" x="119" y="188" {...ARG.routerSub} />
         </g>
 
-        <line className="diag-wire" x1="246" y1="127" x2="258" y2="127" />
-        <path className="diag-head" d="M259 123 l6 4 -6 4" />
+        {/* the application drops to the data and the funds; only the router
+            reaches the models, so their line starts at the router itself */}
+        <path className="diag-wire" d="M56 202 v19 M174 202 v19 M115 194 v66" />
+        <path className="diag-head" d="M52 221 l4 6 4 -6" />
+        <path className="diag-head" d="M170 221 l4 6 4 -6" />
+        <T {...L} className="diag-note diag-note--start" x="2" y="221" {...ARG.services} />
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="266" y="112" width="92" height="30" rx="2" />
-          <text className="diag-label" x="312" y="126">LLM</text>
-          <text className="diag-sub" x="312" y="136">Claude, OpenAI…</text>
+          <rect className="diag-box diag-box--fill" x="2" y="227" width="106" height="30" rx="2" />
+          <IconDb x={12} y={241} />
+          <T {...L} className="diag-label" x="59" y="241" {...ARG.data} />
+          <text className="diag-sub" x="59" y="251">PostgreSQL</text>
         </g>
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="122" y="227" width="106" height="30" rx="2" />
+          <T {...L} className="diag-label" x="175" y="241" {...ARG.funds} />
+          <T {...L} className="diag-sub" x="175" y="251" {...ARG.fundsSub} />
+        </g>
+        <path className="diag-head" d="M111 261 l4 6 4 -6" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed diag-box--accent" x="2" y="267" width="226" height="30" rx="2" />
+          <T {...L} className="diag-label" x="115" y="281" {...ARG.models} />
+          <text className="diag-sub" x="115" y="291">Claude, OpenAI…</text>
+        </g>
+
+        <T {...L} className="diag-sub" x="115" y="311" {...ARG.thesis1} />
+        <T {...L} className="diag-sub diag-accent" x="115" y="321" {...ARG.thesis2} />
       </svg>
     </figure>
   );

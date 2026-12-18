@@ -563,6 +563,14 @@ a { color: inherit; text-decoration: none; }
   border-radius: 3px;
 }
 .card__diagram svg { display: block; width: 100%; height: auto; }
+/* A sketch too dense to shrink onto a phone ships a second, one-column
+   drawing (see ArgentaDiagram): wide from 621px, narrow below, the same
+   breakpoint as the full-bleed rule further down. */
+.card__diagram .diag-svg--narrow { display: none; }
+@media (max-width: 620px) {
+  .card__diagram .diag-svg--wide { display: none; }
+  .card__diagram .diag-svg--narrow { display: block; }
+}
 .card__diagram-head {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 10px;
