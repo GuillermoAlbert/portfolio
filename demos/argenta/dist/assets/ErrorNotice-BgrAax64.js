@@ -1,0 +1,1 @@
+import{d as e}from"./dist-BEllvoDt.js";import{t}from"./circle-alert-CoWVzfru.js";import{t as n}from"./Notice-CZfLlGKS.js";var r=e();function i({title:e,text:i,testId:a}){return(0,r.jsx)(n,{tone:`neg`,icon:t,title:e,text:i,testId:a,live:`alert`})}export{i as t};

@@ -1,0 +1,1 @@
+function e(e){let t=e??``;return(t.includes(`@`)?t.split(`@`)[0]:t).trim()||`un miembro`}export{e as t};

@@ -1,0 +1,1 @@
+function e(e){return e===`ADMIN`||e===`SUPERADMIN`}export{e as t};

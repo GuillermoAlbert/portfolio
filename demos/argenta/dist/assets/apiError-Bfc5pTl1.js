@@ -1,0 +1,1 @@
+import{o as e}from"./apiClient-D3gOVt08.js";function t(t,n=`Ha ocurrido un error inesperado`){return e.isAxiosError(t)?t.response?.data?.error??n:n}function n(t){if(!e.isAxiosError(t)||t.response?.status!==409)return null;let n=t.response.data,r=n?.code;return r!==`VALUATION_EXISTS`&&r!==`VALUATION_LOCKED`?null:n.existing?{code:r,existing:n.existing}:{code:r}}export{n,t};

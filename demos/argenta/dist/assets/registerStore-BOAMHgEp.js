@@ -1,0 +1,1 @@
+import{t as e}from"./react-BIvUqVsw.js";var t=e(e=>({open:!1,savedCount:0,preset:null,editing:null,setOpen:t=>e(t?{open:t}:{open:t,preset:null,editing:null}),openWith:t=>e({open:!0,preset:t,editing:null}),openEdit:t=>e(t.type===`TRANSFER`?{}:{open:!0,editing:t,preset:null}),notifySaved:()=>e(e=>({savedCount:e.savedCount+1}))}));export{t};

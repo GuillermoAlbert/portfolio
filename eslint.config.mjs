@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // A prebuilt bundle from the Argenta repo, deployed as-is (see its README).
+    "demos/**",
   ]),
 ]);
 

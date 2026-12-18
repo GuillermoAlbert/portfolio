@@ -19,7 +19,19 @@ jobs:
 
       - run: npm run build
 
-      - uses: cloudflare/wrangler-action@v4
+      # Project demos first: one prebuilt, assets-only Worker per subdomain,
+      # each with its own wrangler.toml under demos/ (see demos/argenta/README.md).
+      # If a demo fails to deploy, the job stops before the site goes out, so
+      # the live site never links to a demo that isn't there.
+      - name: Deploy the Argenta demo (argenta.guillermoalbert.dev)
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: demos/argenta
+
+      - name: Deploy the site (guillermoalbert.dev)
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,1 @@
+import{c as e}from"./dist-BEllvoDt.js";var t=`-mx-1 inline-flex min-h-11 items-center rounded-control px-1 text-label text-brand hover:underline ${e} md:min-h-0 md:py-2`;export{t};

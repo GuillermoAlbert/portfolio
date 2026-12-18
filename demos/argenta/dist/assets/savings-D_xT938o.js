@@ -1,0 +1,1 @@
+import{i as e}from"./numbers-ANcKMEM_.js";function t({income:e,expense:t,planSavings:n=0}){return e-t+n}function n(e){let n=e.income+(e.planSavings??0);return n>0?t(e)/n:null}function r(t){return t===null?null:`${e(t*100)} de lo que entra`}export{n,r,t};
