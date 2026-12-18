@@ -77,8 +77,8 @@ function ProjectVideo({
         controls
         playsInline
         preload="none"
-        width={1280}
-        height={720}
+        width={1920}
+        height={1080}
         src={VIDEO(slug, locale)}
         poster={POSTER(slug, locale)}
         aria-label={label[locale]}

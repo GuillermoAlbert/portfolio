@@ -7,8 +7,8 @@
 // and only /video/* (run_worker_first in wrangler.toml), goes through here;
 // every other path is still served straight from the assets.
 //
-// The files are ~3.3 MB, so slicing a buffered copy is cheap and keeps this
-// short. If the assets layer ever starts honouring Range itself, its 206 is
+// The files are 1080p and ~7–8 MB, so slicing a buffered copy is still cheap
+// (well inside a Worker's 128 MB) and keeps this short. If the assets layer ever starts honouring Range itself, its 206 is
 // passed through untouched.
 const RANGE = /^bytes=(\d*)-(\d*)$/;
 
