@@ -346,3 +346,295 @@ export function HomelabDiagram({ locale = "es" }: { locale?: Locale }) {
     </figure>
   );
 }
+
+// Operations assistant: what stays inside the business's own network and what
+// leaves it. Everything in the frame runs on its own machines (the RAG index,
+// the embeddings, the rules); the model sits outside, dashed, and only gets
+// what each answer needs. Nothing goes out without a person's click: the one
+// SMTP exit only runs on a named human confirmation, and the action is logged
+// before anything is sent.
+// Facts checked against the assistant's repo on 18 Dec 2026. No names, sector
+// or hosts: the business stays unrecognisable, as in the video.
+export function AsistenteDiagram({ locale = "es" }: { locale?: Locale }) {
+  return (
+    <figure className="card__diagram" aria-hidden="true">
+      <div className="card__diagram-head">
+        <T
+          locale={locale}
+          className="card__diagram-k mono"
+          es="// arquitectura"
+          en="// architecture"
+          fr="// architecture"
+        />
+        <span className="card__diagram-tag mono">RAG · human-in-the-loop</span>
+      </div>
+      <svg viewBox="0 0 360 146" strokeWidth="1">
+        {/* ---- the business's own network ---- */}
+        <rect className="diag-box diag-box--frame" x="2" y="8" width="258" height="132" rx="2" />
+        <rect className="diag-frame-bar" x="2.5" y="8.5" width="257" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="2" y1="28.5" x2="260" y2="28.5" />
+        <T
+          locale={locale}
+          as="text"
+          className="diag-note diag-note--start"
+          x="10"
+          y="21.5"
+          es="RED PROPIA"
+          en="OWN NETWORK"
+          fr="RÉSEAU PROPRE"
+        />
+
+        {/* row 1: inputs → the rules engine */}
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="36" width="112" height="32" rx="2" />
+          <T locale={locale} as="text" className="diag-label" x="66" y="51" es="entradas" en="inputs" fr="entrées" />
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="66"
+            y="62"
+            es="correo, agenda, voz"
+            en="email, calendar, voice"
+            fr="e-mail, agenda, voix"
+          />
+        </g>
+
+        <line className="diag-wire" x1="122" y1="52" x2="128" y2="52" />
+        <path className="diag-head" d="M129 48 l6 4 -6 4" />
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="136" y="36" width="116" height="32" rx="2" />
+          <path className="diag-icon" d="M145 47 l-3 3 l3 3 M150 47 l3 3 l-3 3" />
+          <text className="diag-label" x="200" y="51">FastAPI</text>
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="200"
+            y="62"
+            es="reglas · ejecutor"
+            en="rules · executor"
+            fr="règles · exécuteur"
+          />
+        </g>
+
+        {/* the engine asks the local index (elbow left, under the inputs) */}
+        <path className="diag-wire" d="M150 68 v12 h-84 v10" />
+        <path className="diag-head" d="M62 90 l4 6 4 -6" />
+
+        {/* the engine hands every proposal to a person */}
+        <line className="diag-wire" x1="226" y1="68" x2="226" y2="90" />
+        <path className="diag-head" d="M222 90 l4 6 4 -6" />
+
+        {/* row 2: the local index · the person */}
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="10" y="96" width="112" height="32" rx="2" />
+          <ellipse className="diag-icon" cx="21" cy="106" rx="3.8" ry="1.6" />
+          <path className="diag-icon" d="M17.2 106 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
+          <text className="diag-label" x="72" y="111">pgvector</text>
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="72"
+            y="122"
+            es="embeddings locales"
+            en="local embeddings"
+            fr="embeddings locaux"
+          />
+        </g>
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="136" y="96" width="116" height="32" rx="2" />
+          <path className="diag-icon diag-icon--accent" d="M143 112 l3 3 l6 -7" />
+          <T
+            locale={locale}
+            as="text"
+            className="diag-label"
+            x="200"
+            y="111"
+            es="tú confirmas"
+            en="you confirm"
+            fr="vous validez"
+          />
+          <text className="diag-sub" x="200" y="122">panel · Telegram</text>
+        </g>
+
+        {/* ---- outside: the model, and what leaves only with a click ---- */}
+        <line className="diag-wire" x1="252" y1="52" x2="264" y2="52" />
+        <path className="diag-head" d="M265 48 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="272" y="36" width="86" height="32" rx="2" />
+          <text className="diag-label" x="315" y="51">LLM</text>
+          <text className="diag-sub" x="315" y="62">Claude · OpenAI</text>
+        </g>
+        <T
+          locale={locale}
+          as="text"
+          className="diag-sub"
+          x="315"
+          y="80"
+          es="solo lo necesario"
+          en="only what it needs"
+          fr="le strict nécessaire"
+        />
+
+        <line className="diag-wire" x1="252" y1="112" x2="264" y2="112" />
+        <path className="diag-head" d="M265 108 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="272" y="96" width="86" height="32" rx="2" />
+          <T locale={locale} as="text" className="diag-label" x="315" y="111" es="salida" en="out" fr="sortie" />
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="315"
+            y="122"
+            es="con tu clic"
+            en="on your click"
+            fr="sur votre clic"
+          />
+        </g>
+      </svg>
+    </figure>
+  );
+}
+
+// Argenta: one Spring Boot monolith in the middle. The core computes every
+// figure deterministically; the scheduled jobs and the AI router live in the
+// same process, and the model only writes or interprets on top, picked per
+// task with up to two fallbacks. The web and the Telegram bot are two doors
+// into that same core (the bot is a module of the backend, not a service).
+// The fund X-ray is the one separate process: a local Python sidecar the
+// weekly job calls over HTTP. Facts checked against the Argenta repo on
+// 18 Dec 2026; the public source of fund data is left unnamed on purpose.
+export function ArgentaDiagram({ locale = "es" }: { locale?: Locale }) {
+  return (
+    <figure className="card__diagram" aria-hidden="true">
+      <div className="card__diagram-head">
+        <T
+          locale={locale}
+          className="card__diagram-k mono"
+          es="// arquitectura"
+          en="// architecture"
+          fr="// architecture"
+        />
+        <span className="card__diagram-tag mono">Java 21 · JWT</span>
+      </div>
+      <svg viewBox="0 0 360 152" strokeWidth="1">
+        {/* ---- two clients, one core ---- */}
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="2" y="36" width="92" height="30" rx="2" />
+          <text className="diag-label" x="48" y="50">web · PWA</text>
+          <text className="diag-sub" x="48" y="60">React · Vite</text>
+        </g>
+        <line className="diag-wire" x1="94" y1="46" x2="106" y2="46" />
+        <path className="diag-head" d="M107 42 l6 4 -6 4" />
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="2" y="74" width="92" height="30" rx="2" />
+          <text className="diag-label" x="48" y="88">Telegram</text>
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="48"
+            y="98"
+            es="texto · voz"
+            en="text · voice"
+            fr="texte · voix"
+          />
+        </g>
+        <path className="diag-wire" d="M94 89 h4 v-31 h8" />
+        <path className="diag-head" d="M107 54 l6 4 -6 4" />
+
+        {/* ---- the monolith ---- */}
+        <rect className="diag-box diag-box--frame" x="106" y="8" width="148" height="140" rx="2" />
+        <rect className="diag-frame-bar" x="106.5" y="8.5" width="147" height="20" rx="1.5" />
+        <line className="diag-frame-rule" x1="106" y1="28.5" x2="254" y2="28.5" />
+        <text className="diag-note diag-note--start" x="114" y="21.5">SPRING BOOT</text>
+        <T
+          locale={locale}
+          as="text"
+          className="diag-note diag-note--end diag-accent"
+          x="246"
+          y="21.5"
+          es="monolito"
+          en="monolith"
+          fr="monolithe"
+        />
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="114" y="36" width="132" height="30" rx="2" />
+          <path className="diag-icon" d="M123 47 l-3 3 l3 3 M128 47 l3 3 l-3 3" />
+          <T locale={locale} as="text" className="diag-label" x="184" y="50" es="núcleo" en="core" fr="noyau" />
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="184"
+            y="60"
+            es="cifras deterministas"
+            en="deterministic figures"
+            fr="chiffres déterministes"
+          />
+        </g>
+
+        {/* the jobs drive the core and the router */}
+        <path className="diag-head" d="M176 72 l4 -5 4 5" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="114" y="74" width="132" height="30" rx="2" />
+          <circle className="diag-icon" cx="123" cy="89" r="3.6" />
+          <path className="diag-icon" d="M123 87 v2 h1.8" />
+          <T locale={locale} as="text" className="diag-label" x="184" y="88" es="tareas" en="jobs" fr="tâches" />
+          <text className="diag-sub" x="184" y="98">@Scheduled · ~30</text>
+        </g>
+        <path className="diag-head" d="M176 106 l4 5 4 -5" />
+
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill diag-box--accent" x="114" y="112" width="132" height="30" rx="2" />
+          <path className="diag-icon diag-icon--accent" d="M119 127 h4 l4 -4 h3 M123 127 l4 4 h3" />
+          <T locale={locale} as="text" className="diag-label" x="184" y="126" es="router IA" en="AI router" fr="routeur IA" />
+          <T
+            locale={locale}
+            as="text"
+            className="diag-sub"
+            x="184"
+            y="136"
+            es="proveedor + 2 respaldos"
+            en="provider + 2 fallbacks"
+            fr="fournisseur + 2 secours"
+          />
+        </g>
+
+        {/* ---- what the monolith talks to ---- */}
+        <line className="diag-wire" x1="246" y1="51" x2="258" y2="51" />
+        <path className="diag-head" d="M259 47 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="266" y="36" width="92" height="30" rx="2" />
+          <ellipse className="diag-icon" cx="275" cy="46" rx="3.8" ry="1.6" />
+          <path className="diag-icon" d="M271.2 46 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
+          <text className="diag-label" x="318" y="50">PostgreSQL</text>
+          <text className="diag-sub" x="318" y="60">Liquibase</text>
+        </g>
+
+        <line className="diag-wire" x1="246" y1="89" x2="258" y2="89" />
+        <path className="diag-head" d="M259 85 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--fill" x="266" y="74" width="92" height="30" rx="2" />
+          <text className="diag-label" x="312" y="88">X-Ray</text>
+          <text className="diag-sub" x="312" y="98">Python · FastAPI</text>
+        </g>
+
+        <line className="diag-wire" x1="246" y1="127" x2="258" y2="127" />
+        <path className="diag-head" d="M259 123 l6 4 -6 4" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="266" y="112" width="92" height="30" rx="2" />
+          <text className="diag-label" x="312" y="126">LLM</text>
+          <text className="diag-sub" x="312" y="136">Claude, OpenAI…</text>
+        </g>
+      </svg>
+    </figure>
+  );
+}

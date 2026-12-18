@@ -136,9 +136,10 @@ function Links({ locale, links }: { locale: Locale; links: Project["links"] }) {
   );
 }
 
-// One template for every card. A wide card wraps its text in .card__body and
-// its tags and links in .card__foot, so that from 980px the grid in
-// globals.css can put the media to the right of both; a regular card stays a
+// One template for every card. A wide card wraps its text in .card__body, its
+// video and sketch in .card__side, and its tags and links in .card__foot, so
+// that from 980px the grid in globals.css can put the side column to the right
+// of the other two; a regular card stays a
 // flat flex column, where .card__actions' margin-top: auto pins the links to
 // the bottom edge so the buttons of side-by-side cards line up.
 function ProjectCard({ locale, project: p, index }: { locale: Locale; project: Project; index: number }) {
@@ -162,12 +163,12 @@ function ProjectCard({ locale, project: p, index }: { locale: Locale; project: P
       </p>
     </>
   );
-  const media =
-    p.media.kind === "video" ? (
-      <ProjectVideo locale={locale} slug={p.media.slug} label={p.media.label} />
-    ) : (
-      <p.media.Diagram locale={locale} />
-    );
+  const media = (
+    <>
+      {p.video && <ProjectVideo locale={locale} slug={p.video.slug} label={p.video.label} />}
+      <p.diagram locale={locale} />
+    </>
+  );
   const foot = (
     <>
       <Tags locale={locale} tags={p.tags} />
@@ -179,7 +180,7 @@ function ProjectCard({ locale, project: p, index }: { locale: Locale; project: P
   return p.wide ? (
     <article className="card card--wide" id={`project-${p.id}`}>
       <div className="card__body">{top}</div>
-      {media}
+      <div className="card__side">{media}</div>
       <div className="card__foot">{foot}</div>
     </article>
   ) : (

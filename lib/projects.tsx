@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { Locale } from "@/lib/i18n";
-import { MamsDiagram, HomelabDiagram } from "@/components/ProjectDiagrams";
+import { ArgentaDiagram, AsistenteDiagram, HomelabDiagram, MamsDiagram } from "@/components/ProjectDiagrams";
 
 // The "Selected work" cards, as data. components/Projects.tsx renders every
 // entry with the same template, so adding a project is adding an entry here:
@@ -19,8 +19,9 @@ export type Tri = Record<Locale, string>;
 export type TagKind = "core" | "db" | "infra" | "ai" | "ai-use";
 
 /** A file in public/video/: `${slug}-${locale}.mp4` plus a `.webp` poster. */
-export type VideoMedia = { kind: "video"; slug: string; label: Tri };
-export type DiagramMedia = { kind: "diagram"; Diagram: ComponentType<{ locale?: Locale }> };
+export type ProjectVideo = { slug: string; label: Tri };
+/** An architecture sketch from components/ProjectDiagrams.tsx. */
+export type ProjectDiagram = ComponentType<{ locale?: Locale }>;
 
 export type Project = {
   /** Stable key; also the anchor (#project-<id>). */
@@ -34,7 +35,10 @@ export type Project = {
   kicker: Tri;
   desc: Tri;
   metrics: Tri[];
-  media: VideoMedia | DiagramMedia;
+  /** Wide cards carry a video, with the sketch under it; regular cards, the
+   *  sketch alone. Every card has a sketch. */
+  video?: ProjectVideo;
+  diagram: ProjectDiagram;
   tags: { label: string; kind?: TagKind }[];
   links?: { href: string; label: Tri }[];
 };
@@ -44,7 +48,10 @@ export const PROJECTS: Project[] = [
   // a real business, and it opens the section right after the "AI
   // accelerates. Evidence decides." band with the same thesis in practice. No
   // sector, no company name: the business stays unrecognisable here, as it
-  // does in the video. Figures: tests = `pytest --collect-only` (8,144, 11 Oct
+  // does in the video. What leaves the network (checked in its repo, 18 Dec
+  // 2026): the mailbox and its embeddings stay local; each model call carries
+  // the question and the retrieved fragments, to Claude or OpenAI (picked per
+  // task, with fallback). Figures: tests = `pytest --collect-only` (8,144, 11 Oct
   // 2026); emails = the processed history (13,047). Both are on screen in the
   // video too, so they are said once here and nowhere else.
   {
@@ -62,9 +69,9 @@ export const PROJECTS: Project[] = [
       fr: "En production pour une vraie PME",
     },
     desc: {
-      es: "Aplicación de negocio construida sobre APIs de LLM: lee el correo y las notas de voz, prepara cada respuesta con los datos de la propia empresa (RAG autohospedado: los correos nunca salen de su red) y no envía nada sin confirmación humana.",
-      en: "A business application built on LLM APIs: it reads email and voice notes, drafts every reply from the company's own data (self-hosted RAG: the emails never leave its network) and sends nothing without human sign-off.",
-      fr: "Application métier construite sur des API de LLM : elle lit les e-mails et les notes vocales, prépare chaque réponse à partir des données de l'entreprise (RAG auto-hébergé : les e-mails ne quittent jamais son réseau) et n'envoie rien sans validation humaine.",
+      es: "Aplicación de negocio construida sobre APIs de LLM: lee el correo y las notas de voz, prepara cada respuesta con los datos de la propia empresa y no envía nada sin confirmación humana. La búsqueda es local (RAG autohospedado): el buzón no sale de su red y al modelo solo le llega lo que necesita para cada respuesta.",
+      en: "A business application built on LLM APIs: it reads email and voice notes, drafts every reply from the company's own data and sends nothing without human sign-off. Search runs locally (self-hosted RAG): the mailbox never leaves its network, and the model only gets what each reply needs.",
+      fr: "Application métier construite sur des API de LLM : elle lit les e-mails et les notes vocales, prépare chaque réponse à partir des données de l'entreprise et n'envoie rien sans validation humaine. La recherche est locale (RAG auto-hébergé) : la boîte mail ne quitte pas son réseau et le modèle ne reçoit que ce dont chaque réponse a besoin.",
     },
     metrics: [
       { es: "<b>8.000+</b> tests automáticos", en: "<b>8,000+</b> automated tests", fr: "<b>8&nbsp;000+</b> tests automatisés" },
@@ -73,8 +80,7 @@ export const PROJECTS: Project[] = [
     ],
     // A HyperFrames composition kept outside this repo; the business and
     // people in it are stand-ins.
-    media: {
-      kind: "video",
+    video: {
       slug: "asistente-operativo",
       label: {
         es: "Vídeo de 1 minuto: cómo trabaja el asistente operativo",
@@ -82,12 +88,13 @@ export const PROJECTS: Project[] = [
         fr: "Vidéo d'une minute : le fonctionnement de l'assistant opérationnel",
       },
     },
+    diagram: AsistenteDiagram,
     tags: [
       { label: "Python · FastAPI", kind: "ai-use" },
       { label: "PostgreSQL", kind: "db" },
       { label: "pgvector", kind: "db" },
       { label: "React", kind: "ai-use" },
-      { label: "Claude API", kind: "ai" },
+      { label: "Claude · OpenAI", kind: "ai" },
     ],
   },
 
@@ -123,8 +130,7 @@ export const PROJECTS: Project[] = [
     ],
     // The concept cut, recorded from the demo build; its sources live with
     // the Argenta repo.
-    media: {
-      kind: "video",
+    video: {
       slug: "argenta",
       label: {
         es: "Vídeo de 1 minuto: un recorrido por Argenta",
@@ -132,6 +138,7 @@ export const PROJECTS: Project[] = [
         fr: "Vidéo d'une minute : une visite d'Argenta",
       },
     },
+    diagram: ArgentaDiagram,
     tags: [
       { label: "Spring Boot" },
       { label: "PostgreSQL", kind: "db" },
@@ -170,7 +177,7 @@ export const PROJECTS: Project[] = [
       { es: "<b>Permisos</b> multinivel", en: "<b>Multi-level</b> permissions", fr: "<b>Permissions</b> multi-niveaux" },
       { es: "<b>21</b> endpoints REST", en: "<b>21</b> REST endpoints", fr: "<b>21</b> endpoints REST" },
     ],
-    media: { kind: "diagram", Diagram: MamsDiagram },
+    diagram: MamsDiagram,
     tags: [
       { label: "Spring Boot" },
       { label: "Java 21" },
@@ -207,7 +214,7 @@ export const PROJECTS: Project[] = [
       { es: "<b>15</b> contenedores LXC", en: "<b>15</b> LXC containers", fr: "<b>15</b> conteneurs LXC" },
       { es: "<b>115</b> tests pytest", en: "<b>115</b>-test pytest suite", fr: "<b>115</b> tests pytest" },
     ],
-    media: { kind: "diagram", Diagram: HomelabDiagram },
+    diagram: HomelabDiagram,
     tags: [
       { label: "Proxmox VE", kind: "infra" },
       { label: "Docker", kind: "infra" },

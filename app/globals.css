@@ -643,12 +643,14 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
-/* ---------- Wide cards: a project with a video for a diagram ----------
+/* ---------- Wide cards: a project with a video, and its sketch under it ----------
    A card marked `wide` in lib/projects.tsx spans both columns of .cards (keep
    them first or in pairs, so the half cards below still pair up). From 980px
-   the text takes the left and the video the right, top edges aligned with the
-   card's index row; below that the card stacks exactly like its siblings,
-   because the source order already is body → media → tags (the grid only
+   the text takes the left and .card__side the right: the video, with the
+   architecture sketch under it (which also fills what would otherwise be an
+   empty column beside the longer text), top edges aligned with the card's
+   index row. Below that the card stacks exactly like its siblings, because the
+   source order already is body → video → sketch → tags (the grid only
    re-places it on wide screens). 980, not 760: between the two, a 5/7 split
    leaves the description ~25 characters wide.
 
@@ -668,7 +670,8 @@ a { color: inherit; text-decoration: none; }
   }
   .card--wide .card__body  { grid-area: body; }
   .card--wide .card__foot  { grid-area: foot; }
-  .card--wide .card__media { grid-area: media; margin-top: 0; align-self: start; }
+  .card--wide .card__side  { grid-area: media; align-self: start; }
+  .card--wide .card__side > .card__media { margin-top: 0; }
 }
 .card__media { margin-top: 20px; }
 .card__video {
