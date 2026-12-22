@@ -38,8 +38,8 @@
    luminosity, so it read flat no matter how good the type was. `.island`
    fixes that by *re-declaring the token set* on a section instead of
    restyling its components — every descendant already resolves through
-   these variables, so linkmono, cvbtn, sec-index, sec-note, the ghost
-   numeral and the email underline all re-theme for free.
+   these variables, so linkmono, cvbtn, sec-index, sec-note and
+   the email underline all re-theme for free.
 
    Two rules, both load-bearing:
    1. NEVER `background: var(--navy)`. --navy is a foreground token and it
@@ -188,6 +188,13 @@ a { color: inherit; text-decoration: none; }
   color: var(--navy);
   display: inline-flex; align-items: center; gap: 9px;
 }
+/* One line, always, from the narrowest common phone up (at 320px the name has
+   to be allowed to break or it pushes the controls off the screen). With the
+   full nav open there is no room for name + domain at any width (the container
+   stops growing at --maxw), and the reader is already on that domain. Between
+   600 and 1119px the nav is folded and both fit. */
+@media (min-width: 360px) { .brand { white-space: nowrap; } }
+@media (min-width: 1120px) { .brand__domain { display: none; } }
 /* Round in a square language, deliberately: this is an indicator light, not a
    box; a square one would read as a tag with no text in it. */
 .brand__dot {
@@ -252,7 +259,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* On small phones the domain crowds the controls; keep just the name */
-@media (max-width: 479px) {
+@media (max-width: 599px) {
   .brand__domain { display: none; }
 }
 
@@ -293,33 +300,18 @@ a { color: inherit; text-decoration: none; }
   padding-bottom: 14px;
   margin-bottom: clamp(30px, 5vw, 54px);
   border-bottom: 1.5px solid var(--navy);
-  position: relative;
 }
-/* Ghost numeral — outlined display digit sitting on the section rule. */
-.section-head::before {
-  content: attr(data-num);
-  position: absolute;
-  right: 0; bottom: 4px;
-  font-family: var(--mono);
-  font-size: clamp(3.2rem, 9vw, 5.6rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: transparent;
-  /* Dimmer than --line: the sec-note sits on top of the digit and must win. */
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--line) 55%, transparent);
-  pointer-events: none;
-}
-.section-head > * { position: relative; }
 .sec-index {
   font-family: var(--mono); font-size: 0.82rem;
   color: var(--blue); letter-spacing: 0.04em;
 }
 .sec-title {
   font-family: var(--display);
-  font-size: clamp(1.35rem, 3.4vw, 2.1rem);
+  /* A clear step above .about__quote and the card titles: at 2.1rem the section
+     title and the quote right under it were the same size. */
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
   font-weight: 700; color: var(--navy);
-  letter-spacing: -0.02em; line-height: 1.05;
+  letter-spacing: -0.025em; line-height: 1.05;
 }
 .sec-note {
   font-family: var(--mono); font-size: 0.74rem;
@@ -377,10 +369,14 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: -0.03em;
   color: var(--navy);
   font-variant-numeric: tabular-nums;
+  /* One box height for the four, so the smaller language triplet sits on the
+     figures' baseline and its label lines up with theirs. */
+  min-height: clamp(2rem, 4vw, 2.85rem);
+  display: flex; align-items: flex-end;
 }
 .proof__val--lang {
   font-size: clamp(1.55rem, 2.9vw, 2.15rem);
-  padding-top: 0.14em;
+  padding-bottom: 0.06em;
   letter-spacing: -0.02em;
 }
 .proof__label {
@@ -407,7 +403,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: 1fr;
   gap: clamp(36px, 5vw, 64px);
 }
-@media (min-width: 880px) {
+@media (min-width: 1080px) {
   .hero__grid { grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.9fr); }
 }
 
@@ -478,6 +474,14 @@ a { color: inherit; text-decoration: none; }
   align-self: start;
 }
 .hero__side .card__diagram { margin-top: 0; }
+.hero__side .card__diagram-k { font-size: 0.74rem; }
+.hero__side .card__diagram-tag { font-size: 0.7rem; }
+/* Between phone and desktop the hero is one column wide enough for two. Up to
+   1080px: any earlier, the desktop side column is ~240px and its sketch goes
+   back to 8px lettering. */
+@media (min-width: 680px) and (max-width: 1079px) {
+  .hero__side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+}
 
 .spec {
   border: 1px solid var(--line-strong);
@@ -501,6 +505,16 @@ a { color: inherit; text-decoration: none; }
 .spec__k { color: var(--muted-2); letter-spacing: 0.03em; }
 .spec__v { color: var(--navy); }
 .spec__v em { font-style: normal; color: var(--blue); }
+.spec__cmd {
+  display: none; width: 100%; padding: 10px 14px; gap: 8px;
+  align-items: baseline; text-align: left; white-space: nowrap; cursor: pointer;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0 0 3px 3px;
+  background: var(--surface-hi); color: var(--navy);
+  font-family: var(--mono); font-size: 0.72rem;
+}
+@media (min-width: 680px) and (hover: hover) { .spec__cmd { display: flex; } }
+.spec__copy { margin-left: auto; color: var(--muted-2); transition: color 0.15s ease; }
+.spec__cmd:hover .spec__copy { color: var(--blue); }
 
 /* ============================================================
    PROJECTS
@@ -509,7 +523,9 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: 1fr; gap: 1px;
   background: var(--line); border: 1px solid var(--line);
 }
-@media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+/* Two columns only from 980px, where the wide cards also split: at 768px a
+   half card left its sketch 266px, and its small text at 5.4px. */
+@media (min-width: 980px) { .cards { grid-template-columns: 1fr 1fr; } }
 
 .card {
   background: var(--bg);
@@ -562,7 +578,12 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface-hi);
   border-radius: 3px;
 }
-.card__diagram svg { display: block; width: 100%; height: auto; }
+/* Direct child only: the hero's sketch also holds small marks (.mark). */
+.card__diagram > svg { display: block; width: 100%; height: auto; }
+/* The compact sketches (hero, MAMS, Homelab) are drawn for a half column; alone
+   on a tablet row they would blow up to poster lettering. */
+.hero__side .card__diagram > svg,
+.card:not(.card--wide) .card__diagram > svg { max-width: 390px; margin-inline: auto; }
 /* A sketch too dense to shrink onto a phone ships a second, one-column
    drawing (see ArgentaDiagram): wide from 621px, narrow below, the same
    breakpoint as the full-bleed rule further down. */
@@ -597,7 +618,8 @@ a { color: inherit; text-decoration: none; }
 .diag-icon--accent { stroke: var(--blue); }
 .diag-wire { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 3; }
 /* On card hover the dashed wires "carry data": the dash offset scrolls, so the
-   sketch reads as a running system. Hover-only keeps the page calm at rest. */
+   sketch reads as a running system. Hover-only keeps the page calm at rest
+   (touch gets one run on entering view, see .diag-live). */
 @keyframes diag-flow { to { stroke-dashoffset: -12; } }
 @media (prefers-reduced-motion: no-preference) {
   .card:hover .diag-wire { animation: diag-flow 1.2s linear infinite; }
@@ -634,12 +656,9 @@ a { color: inherit; text-decoration: none; }
 .diag-accent { fill: var(--blue); }
 
 /* On a phone the card was spending 48px of its 350px on padding the sketch
-   didn't need: a 360-unit viewBox painted at 274px (×0.761), which made the
-   labels sub-legible (and, back when the homelab was an axonometric rack,
-   collapsed its slabs into hatching). Letting the diagram span the card's
-   padding takes it to 326px (×0.906): labels at ~8.9px, the five small
-   containers at ~11px each, and every coordinate in the SVG stays exactly as
-   drawn. The side
+   didn't need. Letting the diagram span the card's padding takes it from 274px
+   to ~324px, which with the 260-unit viewBoxes puts labels at ~11.5px and the
+   small text at ~9px. The side
    borders go with it so the dashed top and bottom read as full-width rules
    rather than a box with its sides cut off. 24px is not a guess — the card's
    `clamp(24px, 3.4vw, 38px)` is pinned to its 24px floor below 706px. */
@@ -673,19 +692,42 @@ a { color: inherit; text-decoration: none; }
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
-    grid-template-areas: "body media" "foot media";
+    grid-template-areas: "body media" "foot sketch";
     column-gap: clamp(32px, 4vw, 52px);
+    row-gap: 26px;
   }
+  /* Two rows that answer each other: what it is next to the video, the evidence
+     next to the sketch. The side wrapper steps out of the way so its two
+     children can each take a row; with it in place the text column ended ~200px
+     short of the drawings and left a hole. */
+  .card--wide .card__side  { display: contents; }
   .card--wide .card__body  { grid-area: body; }
-  .card--wide .card__foot  { grid-area: foot; }
-  .card--wide .card__side  { grid-area: media; align-self: start; }
-  .card--wide .card__side > .card__media { margin-top: 0; }
+  .card--wide .card__media { grid-area: media; margin-top: 0; }
+  .card--wide .card__foot  { grid-area: foot; display: flex; flex-direction: column; }
+  .card--wide .card__side > .card__diagram { grid-area: sketch; margin-top: 0; align-self: start; }
+}
+/* Figures as ruled rows, the same hand as the hero's spec sheet. */
+.card--wide .card__metrics { display: block; font-size: 0.8rem; }
+.card--wide .card__metrics > * {
+  display: block; padding: 9px 0; border-bottom: 1px solid var(--line);
+}
+.card--wide .card__metrics > :first-child { border-top: 1px solid var(--line); }
+@media (min-width: 980px) { .card--wide .card__metrics { margin-top: 0; } }
+/* Stacked, the figures go back above the video: evidence before the demo. */
+@media (max-width: 979px) {
+  .card--wide .card__foot { display: contents; }
+  .card--wide .card__metrics { order: 1; }
+  .card--wide .card__side { order: 2; }
+  .card--wide .card__foot > :not(.card__metrics) { order: 3; }
 }
 .card__media { margin-top: 20px; }
 .card__video {
   display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
   background: var(--surface-hi);
   border: 1px solid var(--line);
+  /* The border eats into the 16:9 box, so `contain` left a sliver of surface
+     between the frame and a dark poster. */
+  object-fit: cover;
 }
 .card__video:not([controls]) { cursor: pointer; }
 .card__media-foot {
@@ -773,26 +815,26 @@ a { color: inherit; text-decoration: none; }
    which is where it jumps to the next wire's start. Every stop states both
    properties so neither interpolates across a jump it shouldn't. */
 @keyframes diag-packet {
-  0%        { transform: translate(130px, 14px); opacity: 0; }
-  0.5%      { transform: translate(130px, 14px); opacity: 1; }
-  7%        { transform: translate(156px, 14px); opacity: 1; }
-  7.5%      { transform: translate(156px, 14px); opacity: 0; }
-  10%       { transform: translate(196px, 26px); opacity: 0; }
-  10.5%     { transform: translate(196px, 26px); opacity: 1; }
-  17%       { transform: translate(196px, 54px); opacity: 1; }
-  17.5%     { transform: translate(196px, 54px); opacity: 0; }
-  22%       { transform: translate(260px, 58px); opacity: 0; }
-  22.5%     { transform: translate(260px, 58px); opacity: 1; }
-  29%       { transform: translate(260px, 30px); opacity: 1; }
-  29.5%     { transform: translate(260px, 30px); opacity: 0; }
-  32%       { transform: translate(196px, 26px); opacity: 0; }
-  32.5%     { transform: translate(196px, 26px); opacity: 1; }
-  39%       { transform: translate(196px, 54px); opacity: 1; }
-  39.5%     { transform: translate(196px, 54px); opacity: 0; }
-  44%       { transform: translate(164px, 70px); opacity: 0; }
-  44.5%     { transform: translate(164px, 70px); opacity: 1; }
-  51%       { transform: translate(136px, 70px); opacity: 1; }
-  51.5%, 100% { transform: translate(136px, 70px); opacity: 0; }
+  0%        { transform: translate(106px, 16px); opacity: 0; }
+  0.5%      { transform: translate(106px, 16px); opacity: 1; }
+  7%        { transform: translate(132px, 16px); opacity: 1; }
+  7.5%      { transform: translate(132px, 16px); opacity: 0; }
+  10%       { transform: translate(160px, 30px); opacity: 0; }
+  10.5%     { transform: translate(160px, 30px); opacity: 1; }
+  17%       { transform: translate(160px, 62px); opacity: 1; }
+  17.5%     { transform: translate(160px, 62px); opacity: 0; }
+  22%       { transform: translate(220px, 66px); opacity: 0; }
+  22.5%     { transform: translate(220px, 66px); opacity: 1; }
+  29%       { transform: translate(220px, 34px); opacity: 1; }
+  29.5%     { transform: translate(220px, 34px); opacity: 0; }
+  32%       { transform: translate(160px, 30px); opacity: 0; }
+  32.5%     { transform: translate(160px, 30px); opacity: 1; }
+  39%       { transform: translate(160px, 62px); opacity: 1; }
+  39.5%     { transform: translate(160px, 62px); opacity: 0; }
+  44%       { transform: translate(138px, 80px); opacity: 0; }
+  44.5%     { transform: translate(138px, 80px); opacity: 1; }
+  51%       { transform: translate(112px, 80px); opacity: 1; }
+  51.5%, 100% { transform: translate(112px, 80px); opacity: 0; }
 }
 @keyframes diag-mark-fail { 0%, 17.5% { opacity: 0; } 18%, 29% { opacity: 1; } 31%, 100% { opacity: 0; } }
 @keyframes diag-mark-pass { 0%, 39.5% { opacity: 0; } 40%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
@@ -823,7 +865,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- hover sequences (motion layer 3) ----------
    The project sketches only move while their card is hovered, and only on
-   hover-capable pointers: on touch a tap would leave a sequence stuck mid-way
+   hover-capable pointers (touch has its own single run, below): there a tap would leave a sequence stuck mid-way
    with no way to un-hover. Both replace the generic .card:hover dash-flow on
    the elements they drive (higher specificity), and leave it on the rest.
 
@@ -847,6 +889,12 @@ a { color: inherit; text-decoration: none; }
   92%, 100% { fill: transparent; stroke: var(--line-strong); }
 }
 @keyframes diag-boot { 25%, 55% { stroke: var(--blue); } }
+.diag-trace [data-trace="1"] { --t: 1; }
+.diag-trace [data-trace="2"] { --t: 2; }
+.diag-trace [data-trace="3"] { --t: 3; }
+[data-boot="1"] { --b: 1; } [data-boot="2"] { --b: 2; } [data-boot="3"] { --b: 3; }
+[data-boot="4"] { --b: 4; } [data-boot="5"] { --b: 5; } [data-boot="6"] { --b: 6; }
+[data-boot="7"] { --b: 7; } [data-boot="8"] { --b: 8; } [data-boot="9"] { --b: 9; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card:hover .diag-trace [data-trace] {
     animation-duration: 3s;
@@ -858,9 +906,6 @@ a { color: inherit; text-decoration: none; }
   .card:hover .diag-trace .diag-wire[data-trace] { animation-name: diag-trace; }
   .card:hover .diag-trace .diag-head[data-trace] { animation-name: diag-trace-head; }
   .card:hover .diag-trace .diag-lamp { animation: diag-trace-lamp 3s linear infinite; }
-  .diag-trace [data-trace="1"] { --t: 1; }
-  .diag-trace [data-trace="2"] { --t: 2; }
-  .diag-trace [data-trace="3"] { --t: 3; }
 
   .card:hover [data-boot] {
     animation: diag-boot 0.6s ease 1;
@@ -870,9 +915,17 @@ a { color: inherit; text-decoration: none; }
     animation: diag-boot 0.6s ease 0.85s 1, diag-flow 1.2s linear 0.85s infinite;
   }
   .card:hover .diag-head[data-boot="out"] { animation-delay: 0.85s; }
-  [data-boot="1"] { --b: 1; } [data-boot="2"] { --b: 2; } [data-boot="3"] { --b: 3; }
-  [data-boot="4"] { --b: 4; } [data-boot="5"] { --b: 5; } [data-boot="6"] { --b: 6; }
-  [data-boot="7"] { --b: 7; } [data-boot="8"] { --b: 8; } [data-boot="9"] { --b: 9; }
+}
+/* Touch: the same sequences, once each, when the sketch comes into view
+   (.diag-live, Interactions.tsx). The 0.4s lets the scroll settle first. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .diag-live .diag-wire { animation: diag-flow 1.2s linear 0.4s 3; }
+  .diag-live.diag-trace [data-trace] {
+    animation: diag-trace 3s linear calc(0.4s + (var(--t) - 1) * 0.45s) 1 backwards;
+  }
+  .diag-live.diag-trace .diag-head[data-trace] { animation-name: diag-trace-head; }
+  .diag-live.diag-trace .diag-lamp { animation: diag-trace-lamp 3s linear 0.4s 1; }
+  .diag-live [data-boot] { animation: diag-boot 0.6s ease calc(0.4s + (var(--b, 13) - 1) * 70ms) 1; }
 }
 
 .tags {
@@ -897,6 +950,33 @@ a { color: inherit; text-decoration: none; }
 .tag--infra{ --tag-c: var(--ok); }
 .tag--ai   { --tag-c: var(--ai); }
 .tag--mut  { color: var(--muted-2); border-style: dashed; }
+
+/* Product marks (see ToolMark.tsx): each symbol brings its brand colour; the
+   ink below is for the two black-and-white ones. Sized by the text they sit
+   in, and nudged onto its optical centre. T3's is a wide glyph, hence its own
+   width; the others are square. */
+.mark {
+  display: inline-block; width: 1.05em; height: 1.05em;
+  margin-right: 0.45em; vertical-align: -0.16em;
+  fill: var(--navy); flex-shrink: 0;
+}
+.mark--t3code { width: 1.45em; height: 1.1em; }
+/* Contact links: the mark belongs to the link, so it takes its colour (and its
+   hover) and leaves the spacing to the link's own gap. */
+.linkmono .mark { width: 1.15em; height: 1.15em; margin-right: 0; fill: currentColor; }
+.diag-tool { fill: var(--navy); }   /* same ink, for a mark drawn inside a sketch */
+/* Who runs the workflow above: a footer to the sketch, ruled off like the
+   project frames' header bars. */
+.diag-tools {
+  margin-top: 8px; padding-top: 9px;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 0.68rem; color: var(--muted);
+}
+/* Its own box, so where the column is too narrow for one row the second one
+   lines up under the first name. */
+.diag-tools__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.diag-tools__k { color: var(--muted-2); }
 
 /* The dashed tags also appear two sections away from the Stack legend, so the
    cards carry a three-word echo of the key. aria-hidden because the meaning is
@@ -1162,6 +1242,69 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg);
 }
 .stack-feature .stack__k { margin-bottom: 0; flex-shrink: 0; color: var(--ai); }
+/* When the tags don't fit on one line they wrap among themselves, beside the
+   label; the label only gets its own line on a phone. */
+.stack-feature .stack__tags { flex: 1 1 0; min-width: min(100%, 320px); }
+
+/* ---------- From claim to evidence (see lib/evidence.ts) ----------
+   A pressed tag inverts to the ink, and so does the same tag on the project
+   cards. Response to a press (motion layer 3): nothing here moves on its own. */
+.tag--ev { cursor: pointer; background-color: transparent; line-height: inherit; }
+.tag--ev.tag--fe, .tag--ev.tag--db, .tag--ev.tag--infra, .tag--ev.tag--ai {
+  background-color: color-mix(in srgb, var(--tag-c) 7%, transparent);
+}
+@media (hover: hover) { .tag--ev:hover { border-style: solid; border-color: currentColor; } }
+/* Fingers: 32px boxes 12px apart, each answering over the full 44px. */
+@media (pointer: coarse) {
+  .stack__tags { gap: 12px 9px; }
+  .stack__tags .tag { padding-block: 6px; }
+  .tag--ev, .evidence__places a { position: relative; }
+  .tag--ev::after, .evidence__places a::after { content: ""; position: absolute; inset: -7px -4px; }
+}
+.tag--ev[aria-pressed="true"], .tag.is-lit {
+  background-color: var(--navy); border-color: var(--navy); color: var(--on-navy);
+}
+.tag--ev[aria-pressed="true"] .mark { fill: var(--on-navy); }
+
+.evidence {
+  margin-top: 14px; min-height: 54px;
+  padding: 11px clamp(18px, 2.5vw, 26px);
+  display: flex; align-items: center;
+  border: 1px solid var(--line); background: var(--bg);
+  font-size: 0.74rem; color: var(--muted-2);
+}
+/* Without JS there is nothing to press for: no panel, no pointer. The script
+   sets [data-ready] far from the first screen, so its arrival shifts nothing. */
+@media (scripting: none) { .evidence { display: none; } .tag--ev { cursor: default; pointer-events: none; } }
+.evidence:not([data-ready]) { visibility: hidden; }
+.evidence__trace { display: none; }
+.evidence.is-on .evidence__hint { display: none; }
+.evidence.is-on .evidence__trace { display: flex; flex: 1; align-items: center; gap: 8px 12px; }
+/* It follows the reader while a tag is on: on a phone the tag and this row can
+   be two screens apart. */
+.evidence.is-on { position: sticky; bottom: 12px; z-index: 5; border-color: var(--line-strong); }
+.evidence__k { color: var(--navy); font-weight: 700; }
+.evidence__wire { flex: 0 0 34px; border-top: 1px dashed var(--line-strong); transform-origin: left; }
+.evidence__places { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+@media (pointer: coarse) { .evidence__places { gap: 12px 9px; } }
+.evidence__places a {
+  display: block; padding: 5px 10px;
+  border: 1px solid var(--line-strong); border-radius: 2px; color: var(--navy);
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.evidence__places a:hover { border-color: var(--blue); color: var(--blue); }
+.evidence__note { color: var(--muted-2); }
+@media (max-width: 620px) {
+  .evidence.is-on .evidence__trace { flex-wrap: wrap; }
+  .evidence__wire { flex: 1 1 34px; }
+  .evidence__places { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence.is-on .evidence__wire { animation: ev-wire 0.25s ease both; }
+  .evidence.is-on li { animation: ev-place 0.28s ease calc(0.16s + var(--i, 0) * 70ms) both; }
+}
+@keyframes ev-wire { from { transform: scaleX(0); } }
+@keyframes ev-place { from { opacity: 0; transform: translateX(-8px); } }
 
 /* ============================================================
    EXPERIENCE
@@ -1301,10 +1444,22 @@ a { color: inherit; text-decoration: none; }
 .xp__desc {
   margin-top: 12px; color: var(--ink-soft); font-size: 1rem; max-width: 62ch;
 }
+/* Same measure as .xp__desc: uncapped, these ran to ~125 characters a line. A
+   dash for a marker (Tailwind's reset had left them with none), as
+   list-style-type so assistive tech still announces a list. */
 .xp__bullets {
-  margin-top: 10px; padding-left: 1.1em; color: var(--ink-soft); font-size: 0.96rem;
+  margin-top: 12px; padding-left: 1.3em; color: var(--ink-soft); font-size: 0.96rem;
+  max-width: 64ch; list-style-type: "–  ";
 }
-.xp__bullets li { margin: 5px 0; }
+.xp__bullets li { margin: 6px 0; }
+.xp__bullets li::marker { color: var(--muted-2); }
+@media (min-width: 900px) {
+  .xp__item {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 4vw, 52px);
+  }
+  .xp__body > :first-child { margin-top: 0; }
+}
 
 /* ============================================================
    FOOTER
@@ -1425,7 +1580,8 @@ main#top:focus-visible { outline: none; }
    flip. The icons swap via display, and display:none → block restarts a CSS
    animation — but that also fires on page load, so the animation only exists
    under .is-swapping, which Interactions.tsx adds on click and removes after
-   the beat. The theme change itself keeps its 0.32s surface cross-fade. */
+   the beat. The theme change itself is drawn by THEME SWEEP; its 0.32s
+   surface cross-fade is what browsers without view transitions get. */
 @media (prefers-reduced-motion: no-preference) {
   /* Half turn from scale 0 with a springy overshoot. The first cut (quarter
      turn, 0.35s, plain ease) fired but was imperceptible: at 16px, and with
@@ -1452,6 +1608,39 @@ main#top:focus-visible { outline: none; }
 .cvbtn:hover { background: var(--blue); border-color: var(--blue); color: var(--on-navy); }
 .cvbtn .dl { transition: transform 0.18s ease; }
 .cvbtn:hover .dl { transform: translateY(2px); }
+
+/* ============================================================
+   THEME SWEEP
+   ------------------------------------------------------------
+   Paper to blueprint: a plotter head (a strip of the site's own 34px graph
+   paper with a solid leading edge) crosses the screen and the new theme is what
+   it leaves drawn. Interactions.tsx starts it, on a click and only then. The
+   strip and the clip share duration and easing, which is what keeps the edge on
+   the seam. Ordinary colour transitions are off meanwhile: the new page is live
+   under the clip and would be seen fading.
+   ============================================================ */
+.sweep {
+  position: fixed; top: 0; bottom: 0; left: 0; width: 138px; pointer-events: none;
+  view-transition-name: sweep;
+  border-right: 2px solid #4d8ed6;
+  background-image:
+    linear-gradient(to right, rgba(77, 142, 214, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 142, 214, 0.38) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+html.theme-sweep *, html.theme-sweep *::before, html.theme-sweep *::after { transition: none !important; }
+html.theme-sweep::view-transition-old(root),
+html.theme-sweep::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-sweep::view-transition-new(root) { animation: sweep-page 0.75s cubic-bezier(0.6, 0, 0.3, 1) both; }
+html.theme-sweep::view-transition-group(sweep) { animation: sweep-head 0.75s cubic-bezier(0.6, 0, 0.3, 1) both; }
+html.theme-sweep::view-transition-old(sweep) { display: none; }
+html.theme-sweep::view-transition-new(sweep) { animation: none; }
+@keyframes sweep-page { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sweep-head {
+  from { transform: translateX(-138px); }
+  85%  { opacity: 1; }
+  to   { transform: translateX(calc(100vw - 138px)); opacity: 0; }
+}
 
 /* ============================================================
    DARK MODE
@@ -1532,7 +1721,7 @@ main#top:focus-visible { outline: none; }
   .section--sand, .island { background-image: none; }
 
   /* 3. Screen-only furniture. */
-  .topbar, .skip, .topbar__progress, .cvbtn, .card__play,
+  .topbar, .skip, .topbar__progress, .cvbtn, .card__play, .evidence, .spec__cmd,
   .footer a[href="#top"] { display: none !important; }
 
   /* 4. Paper needs the URLs the screen gets from hovering. */
@@ -1544,8 +1733,13 @@ main#top:focus-visible { outline: none; }
   }
   .arr, .dl { display: none; }
 
-  /* 5. Don't guillotine a project card or a publication across two pages. */
-  .card, .pub, .xp__item, .stack__group, .stack-feature, .band { break-inside: avoid; }
+  /* 5. Don't guillotine a project card or a publication across two pages. A
+        wide card is taller than what is left of most pages and breaks anyway:
+        then at least its sketch stays whole. */
+  /* A4 is under the 980px of the two-column grid, but on paper the half cards
+     read fine side by side and save a sheet. */
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card, .card__diagram, .pub, .xp__item, .stack__group, .stack-feature, .band { break-inside: avoid; }
   .sec-title, .card__title, .pub__title, .xp__role { break-after: avoid; }
   .section { padding-block: 26px; }
   .band { padding-block: 22px; }

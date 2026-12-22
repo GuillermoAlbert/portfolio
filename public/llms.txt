@@ -27,6 +27,7 @@
 - [CV en español](https://guillermoalbert.dev/cv/Guillermo_Albert_CV_ES.pdf)
 - [CV in English](https://guillermoalbert.dev/cv/Guillermo_Albert_CV_EN.pdf)
 - [CV en français](https://guillermoalbert.dev/cv/Guillermo_Albert_CV_FR.pdf)
+- CV en texto plano: [español](https://guillermoalbert.dev/cv), [English](https://guillermoalbert.dev/en/cv), [français](https://guillermoalbert.dev/fr/cv)
 
 ## Contacto y perfiles
 - [LinkedIn](https://www.linkedin.com/in/guillermo-albert-garcia): perfil profesional

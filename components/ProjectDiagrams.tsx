@@ -1,4 +1,5 @@
 import { T, type Locale } from "@/lib/i18n";
+import { Mark } from "@/components/ToolMark";
 
 // Architecture sketches for the project cards and hero, drawn in the site's
 // borders-only language: hairline boxes on --bg over a --surface-hi frame,
@@ -6,7 +7,7 @@ import { T, type Locale } from "@/lib/i18n";
 // CSS variables so light and dark themes stay sharp. The SVGs are aria-hidden —
 // the card description carries the same information as text.
 
-// On card hover (motion layer 3) the wires light in data order — check-in →
+// On card hover (motion layer 3; on touch, once on entering view) the wires light in data order — check-in →
 // API → PostgreSQL → dashboard — and the alert lamp next to `alertas` fills
 // when the reading lands.
 export function MamsDiagram({ locale = "es" }: { locale?: Locale }) {
@@ -22,69 +23,55 @@ export function MamsDiagram({ locale = "es" }: { locale?: Locale }) {
         />
         <span className="card__diagram-tag mono">REST · ACID</span>
       </div>
-      <svg viewBox="0 0 360 112" strokeWidth="1">
-        {/* row 1: external check-in → Spring Boot API → PostgreSQL */}
+      {/* 260 units wide, not 360: every sketch that shares a row with another
+          card is drawn for ~410px (desktop) and ~320px (phone), and at 360 its
+          small text landed at 8.4px and 6.6px. The flow turns the corner
+          instead of running left to right. */}
+      <svg viewBox="0 0 260 129" strokeWidth="1">
+        {/* row 1: external check-in → Spring Boot API */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="4" width="102" height="32" rx="2" />
-          <path className="diag-icon" d="M9 17 h3 l2 -4 l3 7 l2 -3 h3" />
-          <text className="diag-label" x="62" y="19">check-in</text>
-          <text className="diag-sub" x="53" y="30">wellness · RPE</text>
+          <rect className="diag-box diag-box--dashed" x="2" y="2" width="112" height="36" rx="2" />
+          <path className="diag-icon" d="M8 17 h3 l2 -4 l3 7 l2 -3 h3" />
+          <text className="diag-label" x="67" y="18">check-in</text>
+          <text className="diag-sub" x="67" y="30">wellness · RPE</text>
         </g>
 
-        <line className="diag-wire" data-trace="1" x1="104" y1="20" x2="122" y2="20" />
-        <path className="diag-head" data-trace="1" d="M123 16 l6 4 -6 4" />
+        <line className="diag-wire" data-trace="1" x1="114" y1="20" x2="138" y2="20" />
+        <path className="diag-head" data-trace="1" d="M139 16 l6 4 -6 4" />
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="130" y="4" width="114" height="32" rx="2" />
-          <path className="diag-icon" d="M139 14 l-3 3 l3 3 M144 14 l3 3 l-3 3" />
-          <text className="diag-label" x="195" y="19">Spring Boot</text>
-          <text className="diag-sub" x="187" y="30">JWT · 21 REST</text>
+          <rect className="diag-box diag-box--fill" x="146" y="2" width="112" height="36" rx="2" />
+          <path className="diag-icon" d="M156 12 l-3 3 l3 3 M161 12 l3 3 l-3 3" />
+          <text className="diag-label" x="211" y="18">Spring Boot</text>
+          <text className="diag-sub" x="211" y="30">JWT · 21 REST</text>
         </g>
 
-        <line className="diag-wire" data-trace="2" x1="244" y1="20" x2="262" y2="20" />
-        <path className="diag-head" data-trace="2" d="M263 16 l6 4 -6 4" />
+        {/* down into the database */}
+        <line className="diag-wire" data-trace="2" x1="202" y1="38" x2="202" y2="64" />
+        <path className="diag-head" data-trace="2" d="M198 65 l4 6 4 -6" />
 
+        {/* row 2: PostgreSQL → the coach's dashboard */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="270" y="4" width="88" height="32" rx="2" />
-          <ellipse className="diag-icon" cx="280" cy="14" rx="4" ry="1.8" />
-          <path className="diag-icon" d="M276 14 v6 c0 1 1.8 1.8 4 1.8 s4 -0.8 4 -1.8 v-6" />
-          <text className="diag-label" x="321" y="19">PostgreSQL</text>
-          <text className="diag-sub" x="314" y="30">CHECK · UNIQUE</text>
+          <rect className="diag-box diag-box--fill" x="146" y="72" width="112" height="36" rx="2" />
+          <ellipse className="diag-icon" cx="158" cy="83" rx="4" ry="1.8" />
+          <path className="diag-icon" d="M154 83 v6 c0 1 1.8 1.8 4 1.8 s4 -0.8 4 -1.8 v-6" />
+          <text className="diag-label" x="211" y="88">PostgreSQL</text>
+          <text className="diag-sub" x="211" y="100">CHECK · UNIQUE</text>
         </g>
 
-        {/* elbow down from PostgreSQL into the coach dashboard */}
-        <path className="diag-wire" data-trace="3" d="M314 36 v18 h-127 v14" />
-        <path className="diag-head" data-trace="3" d="M183 68 l4 6 4 -6" />
+        <line className="diag-wire" data-trace="3" x1="146" y1="90" x2="122" y2="90" />
+        <path className="diag-head" data-trace="3" d="M121 86 l-6 4 6 4" />
 
-        {/* row 2: serving the coach */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill diag-box--accent" x="114" y="74" width="146" height="32" rx="2" />
-          <path className="diag-icon diag-icon--accent" d="M123 93 v-4 M127 93 v-7 M131 93 v-5" />
-          <text className="diag-label" x="196" y="89">dashboard · React</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="187"
-            y="100"
-            es="entrenador · mapa dolor"
-            en="coach · body pain map"
-            fr="coach · carte douleur"
-          />
+          <rect className="diag-box diag-box--fill diag-box--accent" x="2" y="72" width="112" height="36" rx="2" />
+          <path className="diag-icon diag-icon--accent" d="M10 89 v-4 M14 89 v-7 M18 89 v-5" />
+          <text className="diag-label" x="67" y="88">dashboard</text>
+          <T locale={locale} as="text" className="diag-sub" x="67" y="100" es="mapa de dolor" en="body pain map" fr="carte de douleur" />
         </g>
 
         {/* alert lamp: hollow square at rest, filled blue when the trace lands */}
-        <rect className="diag-lamp" x="272" y="87" width="6" height="6" />
-        <T
-          locale={locale}
-          as="text"
-          className="diag-note diag-note--start"
-          x="284"
-          y="93"
-          es="alertas"
-          en="alerts"
-          fr="alertes"
-        />
+        <rect className="diag-lamp" x="2.5" y="118" width="6" height="6" />
+        <T locale={locale} as="text" className="diag-note diag-note--start" x="14" y="124" es="alertas" en="alerts" fr="alertes" />
       </svg>
     </figure>
   );
@@ -97,7 +84,7 @@ export function MamsDiagram({ locale = "es" }: { locale?: Locale }) {
 // and ships to production. Wire endpoints match the CSS keyframes in globals.css.
 export function MethodDiagram({ locale = "es" }: { locale?: Locale }) {
   return (
-    <figure className="card__diagram diag-run" aria-hidden="true">
+    <figure className="card__diagram diag-run" id="workflow" aria-hidden="true">
       <div className="card__diagram-head">
         <T
           locale={locale}
@@ -108,119 +95,78 @@ export function MethodDiagram({ locale = "es" }: { locale?: Locale }) {
         />
         <span className="card__diagram-tag mono">spec → verify</span>
       </div>
-      <svg viewBox="0 0 320 112" strokeWidth="1">
+      {/* Drawn at 244 units for a ~316px column, so its labels land near 12px
+          (at 320 they were 9). The packet and wire keyframes in globals.css
+          repeat these coordinates: move one, move both. */}
+      <svg viewBox="0 0 244 118" strokeWidth="1">
         {/* row 1: input → agent */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="2" width="128" height="24" rx="2" />
-          <path className="diag-icon" d="M10 11 l3 3 l-3 3 M15 17 h4" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-label"
-            x="72"
-            y="17"
-            es="especificación"
-            en="written spec"
-            fr="spécification"
-          />
+          <rect className="diag-box diag-box--dashed" x="2" y="2" width="104" height="28" rx="2" />
+          <path className="diag-icon" d="M8 13 l3 3 l-3 3 M13 19 h4" />
+          <T locale={locale} as="text" className="diag-label" x="60" y="19.2" es="especificación" en="written spec" fr="spécification" />
         </g>
 
-        <line className="diag-wire" data-run="1" x1="130" y1="14" x2="154" y2="14" />
-        <path className="diag-head" data-run="1" d="M155 10 l6 4 -6 4" />
+        <line className="diag-wire" data-run="1" x1="106" y1="16" x2="130" y2="16" />
+        <path className="diag-head" data-run="1" d="M131 12 l6 4 -6 4" />
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="164" y="2" width="128" height="24" rx="2" />
-          <path className="diag-icon" d="M174 10 v8 M170 14 h8" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-label"
-            x="234"
-            y="17"
-            es="IA agéntica"
-            en="agentic AI"
-            fr="IA agentique"
-          />
+          <rect className="diag-box diag-box--fill" x="138" y="2" width="104" height="28" rx="2" />
+          <path className="diag-icon" d="M148 12 v8 M144 16 h8" />
+          <T locale={locale} as="text" className="diag-label" x="196" y="19.2" es="IA agéntica" en="agentic AI" fr="IA agentique" />
         </g>
 
         {/* down into verification */}
-        <line className="diag-wire" data-run="2" x1="196" y1="26" x2="196" y2="50" />
-        <path className="diag-head" data-run="2" d="M192 51 l4 6 4 -6" />
+        <line className="diag-wire" data-run="2" x1="160" y1="30" x2="160" y2="58" />
+        <path className="diag-head" data-run="2" d="M156 59 l4 6 4 -6" />
 
         {/* feedback: verification kicks it back until it passes */}
-        <line className="diag-wire" data-run="3" x1="260" y1="58" x2="260" y2="34" />
-        <path className="diag-head" data-run="3" d="M256 33 l4 -6 4 6" />
-        <T
-          locale={locale}
-          as="text"
-          className="diag-note diag-note--start"
-          x="268"
-          y="45"
-          es="itera"
-          en="iterate"
-          fr="itère"
-        />
+        <line className="diag-wire" data-run="3" x1="220" y1="66" x2="220" y2="38" />
+        <path className="diag-head" data-run="3" d="M216 37 l4 -6 4 6" />
+        <T locale={locale} as="text" className="diag-note diag-note--end" x="213" y="51" es="itera" en="iterate" fr="itère" />
 
         {/* row 2: verification → production */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" x="164" y="58" width="128" height="24" rx="2" />
-          <path className="diag-icon" d="M171 67 l3 -2 l3 2 v3 c0 2 -3 3.5 -3 3.5 s-3 -1.5 -3 -3.5 z" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-label"
-            x="228"
-            y="73"
-            es="verificación"
-            en="verification"
-            fr="vérification"
-          />
+          <rect className="diag-box diag-box--fill" x="138" y="66" width="104" height="28" rx="2" />
+          <path className="diag-icon" d="M144.5 77 l3 -2 l3 2 v3 c0 2 -3 3.5 -3 3.5 s-3 -1.5 -3 -3.5 z" />
+          <T locale={locale} as="text" className="diag-label" x="191" y="83.2" es="verificación" en="verification" fr="vérification" />
         </g>
 
         {/* verdicts: ✗ on the first trip, ✓ on the second (hidden at rest) */}
-        <path className="diag-mark diag-mark--fail" d="M274.5 66.5 l7 7 M281.5 66.5 l-7 7" />
-        <path className="diag-mark diag-mark--pass" d="M273.5 70.5 l3 3 l6 -7" />
+        <path className="diag-mark diag-mark--fail" d="M229.5 76.5 l7 7 M236.5 76.5 l-7 7" />
+        <path className="diag-mark diag-mark--pass" d="M228.5 80.5 l3 3 l6 -7" />
 
-        <line className="diag-wire" data-run="4" x1="164" y1="70" x2="140" y2="70" />
-        <path className="diag-head" data-run="4" d="M139 66 l-6 4 6 4" />
+        <line className="diag-wire" data-run="4" x1="138" y1="80" x2="114" y2="80" />
+        <path className="diag-head" data-run="4" d="M113 76 l-6 4 6 4" />
 
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill diag-box--accent" x="2" y="58" width="128" height="24" rx="2" />
-          <rect className="diag-icon diag-icon--accent" x="11" y="66" width="7" height="7" rx="1" />
-          <T
-            locale={locale}
-            as="text"
-            className="diag-label"
-            x="72"
-            y="73"
-            es="producción"
-            en="production"
-            fr="production"
-          />
+          <rect className="diag-box diag-box--fill diag-box--accent" x="2" y="66" width="104" height="28" rx="2" />
+          <rect className="diag-icon diag-icon--accent" x="9" y="76.5" width="7" height="7" rx="1" />
+          <T locale={locale} as="text" className="diag-label" x="60" y="83.2" es="producción" en="production" fr="production" />
         </g>
 
         {/* the packet: a 4-unit square moved by CSS transform along the wires */}
         <rect className="diag-packet" x="-2" y="-2" width="4" height="4" />
 
-        <T
-          locale={locale}
-          as="text"
-          className="diag-note"
-          x="228"
-          y="100"
-          es="tests · revisión · monitorización"
-          en="tests · review · monitoring"
-          fr="tests · revue · supervision"
-        />
+        <T locale={locale} as="text" className="diag-note diag-note--end" x="242" y="111" es="tests · revisión · monitorización" en="tests · review · monitoring" fr="tests · revue · supervision" />
       </svg>
+      {/* Which agents run that box. HTML under the drawing and not nodes in it:
+          the packet's keyframes are tied to the SVG's coordinates. */}
+      <div className="diag-tools mono">
+        <T locale={locale} className="diag-tools__k" es="con" en="with" fr="avec" />
+        <div className="diag-tools__list">
+          <span><Mark name="claudecode" />Claude Code</span>
+          <span><Mark name="t3code" />T3 Code</span>
+          <span><Mark name="antigravity" />Antigravity</span>
+        </div>
+      </div>
     </figure>
   );
 }
 
-// Homelab topology: Tailscale WireGuard entry on the left, Proxmox VE host
-// frame with header strip and 15 LXC containers (4 named + 11 compact chips),
-// and encrypted off-site backups exiting bottom-left.
-// On card hover (motion layer 3) the host boots: data-boot 1 → 9 flash blue in
+// Homelab topology: what is outside the host on top (Tailscale coming in,
+// encrypted off-site backups going out), the Proxmox VE host below with its
+// header strip and 15 LXC containers (4 named + 11 as compact chips).
+// On card hover (motion layer 3; on touch, once on entering view) the host boots: data-boot 1 → 9 flash blue in
 // reading order, then the backup wire streams out.
 export function HomelabDiagram({ locale = "es" }: { locale?: Locale }) {
   return (
@@ -235,112 +181,82 @@ export function HomelabDiagram({ locale = "es" }: { locale?: Locale }) {
         />
         <span className="card__diagram-tag mono">15× LXC · VPN</span>
       </div>
-      <svg viewBox="0 0 360 144" strokeWidth="1">
+      {/* 260 units wide for the same reason as MAMS: outside on top, the host
+          below, instead of outside on the left. */}
+      <svg viewBox="0 0 260 202" strokeWidth="1">
         {/* ---- outside the host: private entry ---- */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="34" width="88" height="32" rx="2" />
-          <path className="diag-icon" d="M10 43 l3.5 -2 l3.5 2 v3.5 c0 2.5 -3.5 4 -3.5 4 s-3.5 -1.5 -3.5 -4 z" />
-          <text className="diag-label" x="53" y="49">Tailscale</text>
-          <text className="diag-sub" x="46" y="60">WireGuard VPN</text>
+          <rect className="diag-box diag-box--dashed" x="2" y="2" width="112" height="36" rx="2" />
+          <path className="diag-icon" d="M10 13 l3.5 -2 l3.5 2 v3.5 c0 2.5 -3.5 4 -3.5 4 s-3.5 -1.5 -3.5 -4 z" />
+          <text className="diag-label" x="67" y="18">Tailscale</text>
+          <text className="diag-sub" x="67" y="30">WireGuard VPN</text>
+        </g>
+        <line className="diag-wire" x1="58" y1="38" x2="58" y2="58" />
+        <path className="diag-head" d="M54 59 l4 6 4 -6" />
+
+        {/* ---- outside the host: encrypted off-site backups ---- */}
+        <line className="diag-wire" data-boot="out" x1="202" y1="66" x2="202" y2="46" />
+        <path className="diag-head" data-boot="out" d="M198 45 l4 -6 4 6" />
+        <g className="diag-node">
+          <rect className="diag-box diag-box--dashed" x="146" y="2" width="112" height="36" rx="2" />
+          <rect className="diag-icon" x="154" y="14" width="7" height="5" rx="0.8" />
+          <path className="diag-icon" d="M155.5 14 v-2 a2 2 0 0 1 4 0 v2" />
+          <text className="diag-label" x="211" y="18">backups</text>
+          <text className="diag-sub" x="211" y="30">off-site · enc</text>
         </g>
 
-        <line className="diag-wire" x1="90" y1="50" x2="110" y2="50" />
-        <path className="diag-head" d="M111 46 l6 4 -6 4" />
-
         {/* ---- the Proxmox host frame with header bar ---- */}
-        <rect className="diag-box diag-box--frame" x="118" y="8" width="240" height="130" rx="2" />
-        <rect className="diag-frame-bar" x="118.5" y="8.5" width="239" height="20" rx="1.5" />
-        <line className="diag-frame-rule" x1="118" y1="28.5" x2="358" y2="28.5" />
-        <rect className="diag-icon" x="126" y="16.5" width="4" height="4" />
-        <rect className="diag-icon" x="133" y="16.5" width="4" height="4" />
-        <text className="diag-note diag-note--start" x="144" y="21.5">PROXMOX VE</text>
-        <text className="diag-note diag-note--end diag-accent" x="350" y="21.5">15× LXC</text>
+        <rect className="diag-box diag-box--frame" x="2" y="66" width="256" height="134" rx="2" />
+        <rect className="diag-frame-bar" x="2.5" y="66.5" width="255" height="21" rx="1.5" />
+        <line className="diag-frame-rule" x1="2" y1="87.5" x2="258" y2="87.5" />
+        <use className="diag-tool" href="#mark-proxmox" x="10" y="71" width="12" height="12" />
+        <text className="diag-note diag-note--start" x="28" y="80">PROXMOX VE</text>
+        <text className="diag-note diag-note--end diag-accent" x="250" y="80">15× LXC</text>
 
         {/* row 1: ETL → PostgreSQL */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" data-boot="1" x="126" y="36" width="102" height="30" rx="2" />
-          <path className="diag-icon" d="M133 48 h8 M138 45 l3 3 -3 3" />
-          <text className="diag-label" x="184" y="50">ETL · LLM</text>
-          <text className="diag-sub" x="177" y="60">Python · Catapult</text>
+          <rect className="diag-box diag-box--fill" data-boot="1" x="10" y="95" width="108" height="32" rx="2" />
+          <path className="diag-icon" d="M17 107 h8 M22 104 l3 3 -3 3" />
+          <text className="diag-label" x="71" y="109.5">ETL · LLM</text>
+          <text className="diag-sub" x="71" y="120.5">Python · Catapult</text>
         </g>
-
-        <line className="diag-wire" x1="228" y1="51" x2="241" y2="51" />
-        <path className="diag-head" d="M242 47 l5 4 -5 4" />
-
+        <line className="diag-wire" x1="118" y1="111" x2="135" y2="111" />
+        <path className="diag-head" d="M136 107 l5 4 -5 4" />
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" data-boot="2" x="248" y="36" width="102" height="30" rx="2" />
-          <ellipse className="diag-icon" cx="258" cy="45" rx="3.8" ry="1.6" />
-          <path className="diag-icon" d="M254.2 45 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
-          <text className="diag-label" x="306" y="50">PostgreSQL</text>
-          <text className="diag-sub" x="299" y="60">+ Power BI</text>
+          <rect className="diag-box diag-box--fill" data-boot="2" x="142" y="95" width="108" height="32" rx="2" />
+          <ellipse className="diag-icon" cx="153" cy="104" rx="3.8" ry="1.6" />
+          <path className="diag-icon" d="M149.2 104 v5.5 c0 0.9 1.7 1.6 3.8 1.6 s3.8 -0.7 3.8 -1.6 v-5.5" />
+          <text className="diag-label" x="204" y="109.5">PostgreSQL</text>
+          <text className="diag-sub" x="204" y="120.5">+ Power BI</text>
         </g>
 
         {/* row 2: Docker · Monitoring */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" data-boot="3" x="126" y="72" width="102" height="30" rx="2" />
-          <rect className="diag-icon" x="133" y="80" width="7" height="7" rx="1" />
-          <text className="diag-label" x="184" y="86">Docker</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="177"
-            y="96"
-            es="apps · servicios"
-            en="apps · services"
-            fr="apps · services"
-          />
+          <rect className="diag-box diag-box--fill" data-boot="3" x="10" y="134" width="108" height="32" rx="2" />
+          <rect className="diag-icon" x="17" y="142.5" width="7" height="7" rx="1" />
+          <text className="diag-label" x="71" y="148.5">Docker</text>
+          <T locale={locale} as="text" className="diag-sub" x="71" y="159.5" es="apps · servicios" en="apps · services" fr="apps · services" />
         </g>
-
         <g className="diag-node">
-          <rect className="diag-box diag-box--fill" data-boot="4" x="248" y="72" width="102" height="30" rx="2" />
-          <path className="diag-icon" d="M254 85 h3 l2 -4 l2.5 6 l1.5 -2 h3" />
-          <text className="diag-label" x="306" y="86">monitoring</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-sub"
-            x="299"
-            y="96"
-            es="alertas · logs"
-            en="alerts · logs"
-            fr="alertes · logs"
-          />
+          <rect className="diag-box diag-box--fill" data-boot="4" x="142" y="134" width="108" height="32" rx="2" />
+          <path className="diag-icon" d="M148 147 h3 l2 -4 l2.5 6 l1.5 -2 h3" />
+          <text className="diag-label" x="204" y="148.5">monitoring</text>
+          <T locale={locale} as="text" className="diag-sub" x="204" y="159.5" es="alertas · logs" en="alerts · logs" fr="alertes · logs" />
         </g>
 
         {/* row 3: the 11 remaining LXC containers (05..15) */}
         <g className="diag-node">
-          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="5" x="126" y="112" width="22" height="16" rx="1.5" />
-          <text className="diag-sub" x="137" y="123">05</text>
-          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="6" x="152" y="112" width="22" height="16" rx="1.5" />
-          <text className="diag-sub" x="163" y="123">06</text>
-          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="7" x="178" y="112" width="22" height="16" rx="1.5" />
-          <text className="diag-sub" x="189" y="123">07</text>
-          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="8" x="204" y="112" width="22" height="16" rx="1.5" />
-          <text className="diag-sub" x="215" y="123">…</text>
-          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="9" x="230" y="112" width="22" height="16" rx="1.5" />
-          <text className="diag-sub" x="241" y="123">15</text>
-          <T
-            locale={locale}
-            as="text"
-            className="diag-note diag-note--start"
-            x="260"
-            y="123"
-            es="+ 11 más"
-            en="+ 11 more"
-            fr="+ 11 autres"
-          />
-        </g>
-
-        {/* ---- outside the host: encrypted off-site backups ---- */}
-        <line className="diag-wire" data-boot="out" x1="118" y1="118" x2="98" y2="118" />
-        <path className="diag-head" data-boot="out" d="M97 114 l-6 4 6 4" />
-        <g className="diag-node">
-          <rect className="diag-box diag-box--dashed" x="2" y="102" width="88" height="32" rx="2" />
-          <rect className="diag-icon" x="10" y="115" width="7" height="5" rx="0.8" />
-          <path className="diag-icon" d="M11.5 115 v-2 a2 2 0 0 1 4 0 v2" />
-          <text className="diag-label" x="53" y="117">backups</text>
-          <text className="diag-sub" x="46" y="128">off-site · enc</text>
+          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="5" x="10" y="174" width="22" height="16" rx="1.5" />
+          <text className="diag-sub" x="21" y="185">05</text>
+          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="6" x="36" y="174" width="22" height="16" rx="1.5" />
+          <text className="diag-sub" x="47" y="185">06</text>
+          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="7" x="62" y="174" width="22" height="16" rx="1.5" />
+          <text className="diag-sub" x="73" y="185">07</text>
+          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="8" x="88" y="174" width="22" height="16" rx="1.5" />
+          <text className="diag-sub" x="99" y="185">…</text>
+          <rect className="diag-box diag-box--soft diag-box--fill" data-boot="9" x="114" y="174" width="22" height="16" rx="1.5" />
+          <text className="diag-sub" x="125" y="185">15</text>
+          <T locale={locale} as="text" className="diag-note diag-note--start" x="144" y="185" es="+ 11 más" en="+ 11 more" fr="+ 11 autres" />
         </g>
       </svg>
     </figure>

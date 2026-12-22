@@ -1,7 +1,36 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { T, cvFile, contactEmail, type Locale } from "@/lib/i18n";
 import { MethodDiagram } from "@/components/ProjectDiagrams";
+import { Mark } from "@/components/ToolMark";
+
+// The card is drawn as a terminal, so its last line is a command that works:
+// the résumé as plain text (lib/cv-text.ts). The whole line copies itself.
+// Hidden on phones, where there is nowhere to paste it.
+function CvCommand({ locale }: { locale: Locale }) {
+  const [copied, setCopied] = useState(false);
+  const command = `curl -L guillermoalbert.dev${locale === "es" ? "" : `/${locale}`}/cv`;
+  const copy = () => {
+    navigator.clipboard?.writeText(command).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }, () => {});
+  };
+  return (
+    <button type="button" className="spec__cmd" onClick={copy}>
+      <span className="spec__k" aria-hidden="true">$</span>
+      <span>{command}</span>
+      <T
+        locale={locale}
+        className="spec__copy"
+        aria-live="polite"
+        es={copied ? "copiado" : "copiar"}
+        en={copied ? "copied" : "copy"}
+        fr={copied ? "copié" : "copier"}
+      />
+    </button>
+  );
+}
 
 export default function Hero({ locale = "es" }: { locale?: Locale }) {
   const nameRef = useRef<HTMLHeadingElement>(null);
@@ -153,7 +182,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub <span className="arr" aria-hidden="true">↗</span>
+                <Mark name="github" />GitHub
               </a>
               <a
                 className="linkmono"
@@ -161,10 +190,10 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn <span className="arr" aria-hidden="true">↗</span>
+                <Mark name="linkedin" />LinkedIn
               </a>
               <a className="linkmono" href={`mailto:${contactEmail(locale)}`}>
-                Email <span className="arr" aria-hidden="true">↗</span>
+                <Mark name="email" />Email
               </a>
             </div>
           </div>
@@ -213,6 +242,7 @@ export default function Hero({ locale = "es" }: { locale?: Locale }) {
               <span className="spec__v">ES · FR · EN (C1)</span>
             </div>
           </div>
+          <CvCommand locale={locale} />
           </aside>
           <MethodDiagram locale={locale} />
         </div>

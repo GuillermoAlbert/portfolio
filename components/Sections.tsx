@@ -8,6 +8,7 @@ import Projects from "@/components/Projects";
 import Publications from "@/components/Publications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { MarkSprite } from "@/components/ToolMark";
 import { T, type Locale } from "@/lib/i18n";
 
 // The full page, shared by the language routes (/, /en, /fr). Each route passes
@@ -24,6 +25,7 @@ export default function Sections({ locale = "es" }: { locale?: Locale }) {
         en="Skip to content"
         fr="Aller au contenu"
       />
+      <MarkSprite />
       <Topbar locale={locale} />
       <main id="top" tabIndex={-1}>
         <Hero locale={locale} />

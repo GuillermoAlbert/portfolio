@@ -137,10 +137,10 @@ function Links({ locale, links }: { locale: Locale; links: Project["links"] }) {
 }
 
 // One template for every card. A wide card wraps its text in .card__body, its
-// video and sketch in .card__side, and its tags and links in .card__foot, so
-// that from 980px the grid in globals.css can put the side column to the right
-// of the other two; a regular card stays a
-// flat flex column, where .card__actions' margin-top: auto pins the links to
+// video and sketch in .card__side, and its figures, tags and links in
+// .card__foot, so that from 980px the grid in globals.css can pair them in two
+// rows: text with video, evidence with sketch. Below that the figures go back
+// above the video by `order`. A regular card stays a flat flex column, where .card__actions' margin-top: auto pins the links to
 // the bottom edge so the buttons of side-by-side cards line up.
 function ProjectCard({ locale, project: p, index }: { locale: Locale; project: Project; index: number }) {
   const top = (
@@ -156,12 +156,14 @@ function ProjectCard({ locale, project: p, index }: { locale: Locale; project: P
       )}
       <T locale={locale} as="p" className="card__kicker" {...p.kicker} />
       <T locale={locale} as="p" className="card__desc" {...p.desc} />
-      <p className="card__metrics">
-        {p.metrics.map((m) => (
-          <T key={m.es} locale={locale} {...m} />
-        ))}
-      </p>
     </>
+  );
+  const metrics = (
+    <p className="card__metrics">
+      {p.metrics.map((m) => (
+        <T key={m.es} locale={locale} {...m} />
+      ))}
+    </p>
   );
   const media = (
     <>
@@ -181,11 +183,15 @@ function ProjectCard({ locale, project: p, index }: { locale: Locale; project: P
     <article className="card card--wide" id={`project-${p.id}`}>
       <div className="card__body">{top}</div>
       <div className="card__side">{media}</div>
-      <div className="card__foot">{foot}</div>
+      <div className="card__foot">
+        {metrics}
+        {foot}
+      </div>
     </article>
   ) : (
     <article className="card" id={`project-${p.id}`}>
       {top}
+      {metrics}
       {media}
       {foot}
     </article>
@@ -196,7 +202,7 @@ export default function Projects({ locale = "es" }: { locale?: Locale }) {
   return (
     <section className="section" id="work">
       <div className="container">
-        <div className="section-head reveal" data-num="04">
+        <div className="section-head reveal">
           <span className="sec-index">§ 04</span>
           <T
             locale={locale}

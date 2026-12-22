@@ -16,3 +16,27 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=86400
+
+/cv
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/en/cv
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/fr/cv
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/cv.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/en/cv.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex
+
+/fr/cv.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Robots-Tag: noindex

@@ -15,7 +15,7 @@ const ALTERNATES = {
 export default function sitemap(): MetadataRoute.Sitemap {
   // Bump this date when the page content actually changes — a fresh date on
   // every build teaches crawlers to ignore the sitemap.
-  const lastModified = new Date("2026-12-16");
+  const lastModified = new Date("2026-12-22");
   return [
     {
       url: `${SITE_URL}/`,

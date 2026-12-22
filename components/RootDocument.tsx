@@ -44,7 +44,7 @@ function buildStructuredData(lang: Locale) {
         "@id": `${pageUrl}#profile`,
         url: pageUrl,
         inLanguage: lang,
-        dateModified: "2026-12-16",
+        dateModified: "2026-12-22",
         mainEntity: { "@id": `${SITE_URL}#person` },
       },
       {

@@ -1,0 +1,6 @@
+# `curl -L guillermoalbert.dev/cv`: the plain-text résumé (lib/cv-text.ts) at a
+# path worth typing. 200 = served in place, no redirect. The PDFs in /cv/ are
+# separate files and not affected.
+/cv /cv.txt 200
+/en/cv /en/cv.txt 200
+/fr/cv /fr/cv.txt 200

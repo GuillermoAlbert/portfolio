@@ -26,7 +26,7 @@ El tema vive en un atributo `data-theme` en `<html>`. Un script inline en `RootD
 
 ### SEO y metadatos
 
-Metadatos por idioma en `lib/seo.ts`, con hreflang recíproco entre las tres rutas, sitemap, robots, JSON-LD de tipo Person y un `llms.txt`. La tarjeta social (Open Graph) se genera en build con `opengraph-image.tsx`.
+Metadatos por idioma en `lib/seo.ts`, con hreflang recíproco entre las tres rutas, sitemap, robots, JSON-LD de tipo Person y un `llms.txt`. El currículum también existe en texto plano para la terminal: `curl -L guillermoalbert.dev/cv` (y `/en/cv`, `/fr/cv`), generado en build desde `lib/cv-text.ts`; `serve` no lee `public/_redirects`, así que en local se prueba con `wrangler dev`. La tarjeta social (Open Graph) se genera en build con `opengraph-image.tsx`.
 
 ### Tipografía
 

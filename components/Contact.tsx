@@ -1,15 +1,16 @@
 import { T, cvFile, contactEmail, type Locale } from "@/lib/i18n";
+import { Mark } from "@/components/ToolMark";
 
 export default function Contact({ locale = "es" }: { locale?: Locale }) {
   const email = contactEmail(locale);
   return (
     // `island` re-declares the dark token set on this section, so every child
-    // (email, ghost numeral, ghost buttons, social links) re-themes for free.
+    // (email, ghost buttons, social links) re-themes for free.
     // It gives the page its only value anchor and a real ending instead of a
     // fade-out. In dark mode it steps up a surface — see globals.css.
     <section className="section island" id="contact">
       <div className="container">
-        <div className="section-head reveal" data-num="06">
+        <div className="section-head reveal">
           <span className="sec-index">§ 06</span>
           <T
             locale={locale}
@@ -65,7 +66,7 @@ export default function Contact({ locale = "es" }: { locale?: Locale }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub <span className="arr" aria-hidden="true">↗</span>
+              <Mark name="github" />GitHub
             </a>
             <a
               className="linkmono"
@@ -73,9 +74,10 @@ export default function Contact({ locale = "es" }: { locale?: Locale }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              LinkedIn <span className="arr" aria-hidden="true">↗</span>
+              <Mark name="linkedin" />LinkedIn
             </a>
             <a className="linkmono" href="tel:+34640347624">
+              <Mark name="phone" />
               (+34) 640 347 624
             </a>
           </div>

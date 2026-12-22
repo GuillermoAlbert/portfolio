@@ -75,14 +75,86 @@ export default function Interactions() {
     themeBtn?.addEventListener(
       "click",
       () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        themeBtn.classList.add("is-swapping");
-        window.clearTimeout(swapTimer);
-        swapTimer = window.setTimeout(() => themeBtn.classList.remove("is-swapping"), 600);
-        setTheme(next);
+        // Inside the callback: armed any earlier, the outgoing page would be
+        // photographed with its icon already at scale 0, and two quick clicks
+        // would both read the same theme.
+        sweepTheme(() => {
+          const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          themeBtn.classList.add("is-swapping");
+          window.clearTimeout(swapTimer);
+          swapTimer = window.setTimeout(() => themeBtn.classList.remove("is-swapping"), 600);
+          setTheme(next);
+        });
       },
       { signal }
     );
+
+    // The flip is drawn, not cross-faded: a plotter head crosses the screen and
+    // leaves the other theme behind it (CSS in globals.css, "THEME SWEEP"). The
+    // browser does the work through a view transition; where that doesn't exist,
+    // or motion is reduced, the theme just changes.
+    let sweep: ViewTransition | undefined;
+    function sweepTheme(apply: () => void) {
+      const root = document.documentElement;
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        apply();
+        return;
+      }
+      document.querySelector(".sweep")?.remove();
+      const head = document.createElement("div");
+      head.className = "sweep";
+      document.body.append(head);
+      root.classList.add("theme-sweep");
+      const mine = document.startViewTransition(apply);
+      sweep = mine;
+      // A second click mid-way skips the first sweep; only the last one cleans up.
+      mine.finished.finally(() => {
+        if (sweep !== mine) return;
+        head.remove();
+        root.classList.remove("theme-sweep");
+      });
+    }
+
+    /* ---------- Stack: from claim to evidence ---------- */
+    // Pressing a tag shows where it was used and lights the same tag on the
+    // project cards, so it is still marked when a link takes the reader there.
+    const evidence = document.querySelector<HTMLElement>("[data-evidence]");
+    const evTags = Array.from(document.querySelectorAll<HTMLButtonElement>("button[data-ev]"));
+    const cardTags = Array.from(document.querySelectorAll<HTMLElement>(".cards .tag"));
+
+    const trace = (btn: HTMLButtonElement | null) => {
+      if (!evidence) return;
+      const name = btn?.textContent?.trim() ?? "";
+      const at = new Map((btn?.dataset.ev ?? "").split(";").map((e) => e.split("=") as [string, string]));
+      const re = btn && new RegExp(btn.dataset.evMatch ?? name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      evTags.forEach((t) => t.setAttribute("aria-pressed", String(t === btn)));
+      cardTags.forEach((t) => t.classList.toggle("is-lit", !!re && re.test(t.textContent ?? "")));
+      // Off and on again around a reflow, so changing tag redraws the trace.
+      evidence.classList.remove("is-on");
+      if (!btn) return;
+      evidence.querySelector("[data-evidence-name]")!.textContent = name;
+      let i = 0;
+      evidence.querySelectorAll<HTMLElement>("[data-place]").forEach((li) => {
+        const note = at.get(li.dataset.place!);
+        li.hidden = note === undefined;
+        if (li.hidden) return;
+        li.style.setProperty("--i", String(i++));
+        li.querySelector(".evidence__note")!.textContent = note!;
+      });
+      void evidence.offsetWidth;
+      evidence.classList.add("is-on");
+      // On a phone the panel sticks to the bottom and may land on the very tag
+      // that opened it: lift the page just enough to keep both in view.
+      const covered = btn.getBoundingClientRect().bottom + 12 - evidence.getBoundingClientRect().top;
+      if (covered > 0) window.scrollBy({ top: covered });
+    };
+    if (evidence) evidence.dataset.ready = "";
+    evTags.forEach((t) =>
+      t.addEventListener("click", () => trace(t.getAttribute("aria-pressed") === "true" ? null : t), { signal })
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && evidence?.classList.contains("is-on")) trace(null);
+    }, { signal });
 
     /* ---------- Console greeting ---------- */
     // For the visitor who opens DevTools — the same terminal metaphor as the
@@ -94,7 +166,10 @@ export default function Interactions() {
       console.log(
         "%c~ $ whoami\n%cGuillermo Albert · full stack developer\n\n" +
           `%c~ $ cat contact\n%cgithub.com/GuillermoAlbert\n${email}\n\n` +
+          `%c~ $ %ccurl -L guillermoalbert.dev${currentLang === "es" ? "" : `/${currentLang}`}/cv\n\n` +
           "%c~ $ %c# ¿curioseando el código? github.com/GuillermoAlbert/portfolio",
+        mono + "color:#4d8ed6;font-weight:700;",
+        mono,
         mono + "color:#4d8ed6;font-weight:700;",
         mono,
         mono + "color:#4d8ed6;font-weight:700;",
@@ -137,6 +212,22 @@ export default function Interactions() {
           window.addEventListener("resize", checkReveals, { signal });
         });
       });
+    }
+
+    /* ---------- Sketches on touch: run once ---------- */
+    // The project sketches only run while their card is hovered, so a phone
+    // never saw them move. There, each one runs once when it comes into view
+    // (an entrance, motion layer 2) and rests for good.
+    if (!reduce && window.matchMedia("(hover: none)").matches) {
+      const seen = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("diag-live");
+          seen.unobserve(e.target);
+        });
+      }, { threshold: 0.6 });
+      document.querySelectorAll(".cards .card__diagram").forEach((d) => seen.observe(d));
+      signal.addEventListener("abort", () => seen.disconnect());
     }
 
     /* ---------- Mobile section menu ---------- */

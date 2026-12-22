@@ -1,19 +1,22 @@
 import { T, type Locale } from "@/lib/i18n";
+import { Mark, type MarkName } from "@/components/ToolMark";
+import { EVIDENCE, PLACES } from "@/lib/evidence";
 
 // Stack / Skills. Grouped so recruiters (and ATS keyword search) can scan it fast.
 // Every item here already appears elsewhere on the site — extend the arrays as needed.
 
 type TagLabel = string | Record<Locale, string>;
-type Tag = { label: TagLabel; cls?: string };
+type Tag = { label: TagLabel; cls?: string; mark?: MarkName };
 type Group = { es: string; en: string; fr: string; items: Tag[]; feature?: boolean };
 
-const tagText = (label: TagLabel, locale: Locale) =>
+export const tagText = (label: TagLabel, locale: Locale) =>
   typeof label === "string" ? label : label[locale];
 
 const tagKey = (label: TagLabel) =>
   typeof label === "string" ? label : label.es;
 
-const GROUPS: Group[] = [
+// Also the stack section of the plain-text résumé (lib/cv-text.ts).
+export const GROUPS: Group[] = [
   {
     es: "LENGUAJES", en: "LANGUAGES", fr: "LANGAGES",
     items: [{ label: "Java 21" }, { label: "TypeScript" }, { label: "Python", cls: "tag--mut" }, { label: "SQL" }],
@@ -45,25 +48,87 @@ const GROUPS: Group[] = [
   },
   {
     es: "IA / AGENTES", en: "AI / AGENTS", fr: "IA / AGENTS",
+    // Products first, each with its mark; then the concepts, which have none.
     items: [
-      { label: "Claude Code (skills · hooks)", cls: "tag--ai" },
+      { label: "Claude Code (skills · hooks)", cls: "tag--ai", mark: "claudecode" },
+      { label: "Codex", cls: "tag--ai", mark: "codex" },
+      { label: "Opencode", cls: "tag--ai", mark: "opencode" },
+      { label: "T3 Code", cls: "tag--ai", mark: "t3code" },
+      { label: "Antigravity", cls: "tag--ai", mark: "antigravity" },
       { label: "Claude API", cls: "tag--ai" },
       { label: "MCP", cls: "tag--ai" },
       { label: "AI Agents", cls: "tag--ai" },
-      { label: "Codex", cls: "tag--ai" },
-      { label: "Opencode", cls: "tag--ai" },
-      { label: "T3 Code", cls: "tag--ai" },
-      { label: "Antigravity", cls: "tag--ai" },
     ],
     feature: true,
   },
 ];
 
+// A tag with evidence is a button: pressing it traces where the tool was used
+// (Interactions.tsx fills the panel below and lights the same tag on the project
+// cards). Without evidence it is a plain tag; without JS the button is
+// inert and the panel stays out (see .evidence).
+function StackTag({ tag, locale }: { tag: Tag; locale: Locale }) {
+  const ev = EVIDENCE[tagKey(tag.label)];
+  const cls = `tag${tag.cls ? ` ${tag.cls}` : ""}`;
+  const body = (
+    <>
+      {tag.mark && <Mark name={tag.mark} />}
+      {tagText(tag.label, locale)}
+    </>
+  );
+  if (!ev) return <span className={cls} role="listitem">{body}</span>;
+  return (
+    <span role="listitem">
+      <button
+        type="button"
+        className={`${cls} tag--ev`}
+        aria-pressed="false"
+        data-ev={Object.entries(ev.at).map(([place, note]) => `${place}=${note}`).join(";")}
+        data-ev-match={ev.match}
+      >
+        {body}
+      </button>
+    </span>
+  );
+}
+
+// The trace, drawn in the sketches' language: name, dashed wire, boxes. All the
+// places ship once in the HTML and the script shows the ones that apply, so a
+// tag costs an attribute and not a list. The hint keeps the row's height, so
+// the first press moves nothing.
+function EvidencePanel({ locale }: { locale: Locale }) {
+  return (
+    <div className="evidence mono" data-evidence aria-live="polite">
+      <T
+        locale={locale}
+        as="p"
+        className="evidence__hint"
+        es="// pulsa una tecnología para ver dónde la he usado"
+        en="// press a tool to see where I've used it"
+        fr="// cliquez sur un outil pour voir où je l'ai utilisé"
+      />
+      <div className="evidence__trace">
+        <span className="evidence__k" data-evidence-name />
+        <span className="evidence__wire" aria-hidden="true" />
+        <ul className="evidence__places">
+          {Object.entries(PLACES).map(([id, p]) => (
+            <li key={id} data-place={id} hidden>
+              <a href={p.href} {...("external" in p ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {p.label[locale]} <span className="evidence__note" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function Stack({ locale = "es" }: { locale?: Locale }) {
   return (
     <section className="section section--sand" id="stack">
       <div className="container">
-        <div className="section-head reveal" data-num="03">
+        <div className="section-head reveal">
           <span className="sec-index">§ 03</span>
           <h2 className="sec-title">Stack</h2>
           <T
@@ -121,11 +186,7 @@ export default function Stack({ locale = "es" }: { locale?: Locale }) {
                 role="list"
                 aria-label={g[locale]}
               >
-                {g.items.map((t) => (
-                  <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={tagKey(t.label)}>
-                    {tagText(t.label, locale)}
-                  </span>
-                ))}
+                {g.items.map((t) => <StackTag key={tagKey(t.label)} tag={t} locale={locale} />)}
               </div>
             </div>
           ))}
@@ -139,14 +200,12 @@ export default function Stack({ locale = "es" }: { locale?: Locale }) {
               role="list"
               aria-label={g[locale]}
             >
-              {g.items.map((t) => (
-                <span className={`tag${t.cls ? ` ${t.cls}` : ""}`} role="listitem" key={tagKey(t.label)}>
-                  {tagText(t.label, locale)}
-                </span>
-              ))}
+              {g.items.map((t) => <StackTag key={tagKey(t.label)} tag={t} locale={locale} />)}
             </div>
           </div>
         ))}
+
+        <EvidencePanel locale={locale} />
       </div>
     </section>
   );
